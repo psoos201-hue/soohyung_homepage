@@ -11,6 +11,7 @@ const highlights = [
   { href: "https://doi.org/10.1021/acsami.5c15192", img: "h3", badge: "Cover · ACS AMI", video: false, title: "Solvent-free mithrene growth", text: "Featured on the cover of ACS Appl. Mater. Interfaces (Dec 2025).", who: "Seunghwan Kim" },
   { href: "https://youtube.com/shorts/CU9lkPsxbjc", img: "h4", badge: "Watch", video: true, title: "Momentum-resolved electrons", text: "Electronic structure of organic/2D-material systems.", who: "Seung-han Hong" },
 ].filter((h) => fs.existsSync(`public/img/research/${h.img}.jpg`));
+const ytId = (u: string) => u.match(/(?:youtu\.be\/|shorts\/|v=)([\w-]{11})/)?.[1];
 
 const tools = [
   ["var(--violet)", "Energy levels", "UPS / IPES"],
@@ -122,15 +123,23 @@ const tools = [
       {highlights.length > 0 && (
         <div class="hl" style={`--n:${highlights.length}`}>
           {highlights.map((h) => (
-            <a class="h" href={h.href} target="_blank" rel="noopener">
-              <figure>
-                <div class="ph">
+            <figure>
+              {h.video ? (
+                <button class="ph" type="button" data-yt={ytId(h.href)} aria-label={`Play video: ${h.title}`}>
                   <img src={`/img/research/${h.img}.jpg`} alt="" loading="lazy">
-                  <span class:list={["badge", { doi: !h.video }]}>{h.video && <i>▶</i>}{h.badge}</span>
-                </div>
-                <figcaption><b>{h.title}</b>{h.text} <small>{h.who}</small></figcaption>
-              </figure>
-            </a>
+                  <span class="badge"><i>▶</i>{h.badge}</span>
+                </button>
+              ) : (
+                <a class="ph" href={h.href} target="_blank" rel="noopener" aria-label={h.title}>
+                  <img src={`/img/research/${h.img}.jpg`} alt="" loading="lazy">
+                  <span class="badge doi">{h.badge}</span>
+                </a>
+              )}
+              <figcaption>
+                <div><b>{h.title}</b>{h.text} <small>{h.who}</small></div>
+                <a class="out" href={h.href} target="_blank" rel="noopener">{h.video ? "YouTube" : "Paper"} ↗</a>
+              </figcaption>
+            </figure>
           ))}
         </div>
       )}
@@ -224,11 +233,34 @@ const tools = [
           <img src="/img/research/oled.jpg?v=2" alt="OLED device stack and J-V-L curves" loading="lazy">
           <figcaption>Blue phosphorescent OLED: device stack and current density / luminance.</figcaption>
         </figure>
-        <a class="vid" href="https://youtu.be/8_xTi1boNEU" target="_blank" rel="noopener"><img src="/img/research/V1.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>Our LED device turning on</span></a>
+        <div class="vidbox">
+          <button class="vid" type="button" data-yt="8_xTi1boNEU" aria-label="Play video: Our LED device turning on"><img src="/img/research/V1.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>Our LED device turning on</span></button>
+          <a class="out" href="https://youtu.be/8_xTi1boNEU" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Play videos in place: the YouTube player is loaded only after a click.
+  document.querySelectorAll<HTMLButtonElement>("button[data-yt]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const box = document.createElement("div");
+      box.className = b.className + " playing";
+      for (const a of b.attributes) if (a.name.startsWith("data-astro")) box.setAttribute(a.name, a.value);
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+      f.title = b.getAttribute("aria-label") ?? "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.append(f);
+      b.replaceWith(box);
+      f.focus();
+    })
+  );
+</script>
 
 <style>
   .sigma{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;color:var(--ink);box-shadow:0 30px 60px -36px color-mix(in srgb,var(--violet) 45%,transparent)}
@@ -255,15 +287,19 @@ const tools = [
   .fam strong{display:block;font-size:15px}
   .fam span{font-size:14px;color:var(--muted)}
   .hl{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;margin-top:52px}
-  .hl a.h{text-decoration:none;display:block}
-  .hl figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:100%;transition:transform .25s,box-shadow .25s}
-  .hl a.h:hover figure{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(15,27,45,.4)}
-  .hl .ph{position:relative;overflow:hidden}
+  .hl figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+  .hl .ph{position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:#000;cursor:pointer;font:inherit}
+  .hl .ph img{display:block;height:100%;transition:transform .4s}
+  .hl .ph:hover img{transform:scale(1.03)}
+  .playing{cursor:auto}
+  .playing :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0}
+  .out{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--cyan);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
+  .out:hover{border-color:var(--violet);color:var(--violet)}
   .badge{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(15,27,45,.78);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:500;padding:5px 12px 5px 5px;border-radius:999px}
   .badge i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:9px}
   .badge.doi{padding:5px 12px}
   .hl img{aspect-ratio:1/1;object-fit:cover;width:100%}
-  .hl figcaption{padding:14px 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .hl figcaption{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
   .hl figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
   .hl figcaption small{color:var(--muted)}
 
@@ -312,7 +348,8 @@ const tools = [
   .dev-head p{margin-bottom:0}
   .dev-media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;align-items:stretch}
   .dev-media .figure{display:flex;flex-direction:column;justify-content:center}
-  .vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;display:block;min-height:280px}
+  .vidbox{display:flex;flex-direction:column;gap:12px}
+  .vid{flex:1;width:100%;padding:0;border:0;cursor:pointer;font:inherit;text-align:left;position:relative;border-radius:var(--r);overflow:hidden;background:#000;display:block;min-height:280px}
   .vid img{position:absolute;inset:0}
   .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s,transform .4s}
   .vid:hover img{opacity:1;transform:scale(1.03)}
@@ -322,7 +359,7 @@ const tools = [
   @media (max-width:900px){
     .hl{grid-template-columns:1fr 1fr}
     .dev-media{grid-template-columns:1fr}
-    .vid{aspect-ratio:16/9;min-height:0}
+    .vid{flex:none;aspect-ratio:16/9;min-height:0}
     .tools > .tool{flex-basis:calc((100% - 16px) / 2)}
     .facs{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
