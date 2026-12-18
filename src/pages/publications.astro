@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import fallback from "../data/publications.json";
+import fullAuthors from "../data/authors.json";
 
 // The list of record is the gist publications.json. Fetch it at build time; use the bundled copy if offline.
 const GIST = "https://gist.githubusercontent.com/psoos201-hue/db61ab940278318f04452b98233bc79a/raw/publications.json";
@@ -17,7 +18,17 @@ const total = data.reduce((n, y) => n + y.articles.length, 0);
 const corr = data.reduce((n, y) => n + y.articles.filter((a) => a.Corresponding_Author === "Y").length, 0);
 const first = data.reduce((n, y) => n + y.articles.filter((a) => a["1st_author"] === "Y").length, 0);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const markMe = (s: string) => esc(s).replace(/S\. ?Park\*?/g, (m) => `<b>${m}</b>`);
+
+// Full author lists (from Crossref), keyed by title. Papers not listed there use the gist text in the same "S. Park" style.
+const lists = fullAuthors as Record<string, { a: string[]; me: number }>;
+const key = (s: string) => s.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const dotted = (s: string) => s.trim().replace(/^([A-Z]{1,3}) (?=\S)/, (_, i: string) => [...i].map((c) => c + ".").join(" ") + " ");
+const authorsOf = (a: Article) => {
+  const hit = lists[key(a.title)];
+  const names = hit ? hit.a : a.authors.split(",").map(dotted);
+  const me = hit ? hit.me : names.findIndex((x) => /^S\. ?Park\*?$/.test(x));
+  return { text: names.join(", "), html: names.map((x, i) => (i === me ? `<b>${esc(x)}</b>` : esc(x))).join(", ") };
+};
 let n = total + 1;
 ---
 <Base title="Publications" active="publications" description="Peer-reviewed publications of Prof. Soohyung Park and APSL.">
@@ -51,12 +62,13 @@ let n = total + 1;
           <ol>
             {y.articles.map((a) => {
               n -= 1;
+              const au = authorsOf(a);
               return (
-                <li data-c={a.Corresponding_Author === "Y" ? "1" : ""} data-f={a["1st_author"] === "Y" ? "1" : ""} data-t={`${a.title} ${a.authors} ${a.journal}`.toLowerCase()}>
+                <li data-c={a.Corresponding_Author === "Y" ? "1" : ""} data-f={a["1st_author"] === "Y" ? "1" : ""} data-t={`${a.title} ${au.text} ${a.authors} ${a.journal}`.toLowerCase()}>
                   <span class="no">{n}</span>
                   <div>
                     <a class="t" href={a.link} target="_blank" rel="noopener">{a.title}</a>
-                    <div class="au" set:html={markMe(a.authors)} />
+                    <div class="au" set:html={au.html} />
                     <div class="jr">
                       {a.journal}
                       {a["1st_author"] === "Y" && <span class="flag f">First author</span>}
