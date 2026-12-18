@@ -9,7 +9,7 @@ type Article = { title: string; authors: string; journal: string; link: string; 
 type Year = { year: string; articles: Article[] };
 let data: Year[] = fallback as Year[];
 try {
-  const r = await fetch(GIST, { signal: AbortSignal.timeout(8000) });
+  const r = await fetch(`${GIST}?t=${Date.now()}`, { signal: AbortSignal.timeout(8000) });
   if (r.ok) data = await r.json();
 } catch {}
 
