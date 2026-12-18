@@ -7,7 +7,7 @@ import Hero from "../components/Hero.astro";
 const highlights = [
   { href: "https://youtube.com/shorts/W6-qqbmTil0", img: "h2", badge: "Watch", video: true, title: "Multicolor chromism", text: "Solution-processed 2D perovskite films that change color reversibly.", who: "Ha Aelim" },
   { href: "https://youtu.be/6pfeBlSVAxY", img: "h1", badge: "Watch", video: true, title: "2D perovskite single crystals", text: "Growing layered perovskite crystals from solution.", who: "Pak Sooyeon" },
-  { href: "https://doi.org/10.1021/acsami.5c15192", img: "h3", badge: "Cover · ACS AMI", video: false, title: "Novel quasi-2D materials growth", text: "Featured on the cover of ACS Appl. Mater. Interfaces (Dec 2025).", who: "Seunghwan Kim" },
+  { href: "https://doi.org/10.1021/acsami.5c15192", img: "h3", badge: "Cover · ACS AMI", video: false, title: "Novel quasi-2D materials", text: "Featured on the cover of ACS Appl. Mater. Interfaces (Dec 2025).", who: "Seunghwan Kim" },
   { href: "https://youtube.com/shorts/CU9lkPsxbjc", img: "h4", badge: "Watch", video: true, title: "Momentum-resolved electrons", text: "Electronic structure of organic/2D-material systems.", who: "Seung-han Hong" },
 ].filter((h) => fs.existsSync(`public/img/research/${h.img}.jpg`));
 const ytId = (u: string) => u.match(/(?:youtu\.be\/|shorts\/|v=)([\w-]{11})/)?.[1];
