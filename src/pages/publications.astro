@@ -2,40 +2,20 @@
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import fallback from "../data/publications.json";
+import { load, counts, yearsHtml, listHtml, type Year } from "../lib/pubs";
 
-// The list of record is the gist publications.json. Fetch it at build time; use the bundled copy if offline.
-const GIST = "https://gist.githubusercontent.com/psoos201-hue/db61ab940278318f04452b98233bc79a/raw/publications.json";
-type Article = { title: string; authors: string; journal: string; link: string; Corresponding_Author: string; "1st_author": string };
-type Year = { year: string; articles: Article[] };
-let data: Year[] = fallback as Year[];
-try {
-  const r = await fetch(`${GIST}?t=${Date.now()}`, { signal: AbortSignal.timeout(8000) });
-  if (r.ok) data = await r.json();
-} catch {}
-
-const total = data.reduce((n, y) => n + y.articles.length, 0);
-const corr = data.reduce((n, y) => n + y.articles.filter((a) => a.Corresponding_Author === "Y").length, 0);
-const first = data.reduce((n, y) => n + y.articles.filter((a) => a["1st_author"] === "Y").length, 0);
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-// Authors come from the gist as "S. Park, Y. Yi, …". Bold Soohyung Park only:
-// if a paper has two "S. Park", the other one is listed here by title, with Soohyung's position.
-const myIndex: Record<string, number> = { "Impact of gamma-ray irradiation on the electronic": 10 };
-const authorsHtml = (a: Article) => {
-  const names = a.authors.split(",").map((x) => x.trim());
-  const special = Object.keys(myIndex).find((t) => a.title.startsWith(t));
-  const me = special ? myIndex[special] : names.findIndex((x) => /^S\.? ?Park\*?$/.test(x));
-  return names.map((x, i) => (i === me ? `<b>${esc(x)}</b>` : esc(x))).join(", ");
-};
-let n = total + 1;
+// The list of record is the gist. The build bakes in a copy for a fast first view;
+// the script below then loads the gist in the browser, so gist edits show without a new deploy.
+const data = (await load(8000)) ?? (fallback as Year[]);
+const { total, first, corr } = counts(data);
 ---
 <Base title="Publications" active="publications" description="Peer-reviewed publications of Prof. Soohyung Park and APSL.">
   <Hero eyebrow="Publications" small>
     <h1>Peer-reviewed <em>publications</em></h1>
     <div class="pills">
-      <span class="pill">{total} articles</span>
-      <span class="pill">{first} first author</span>
-      <span class="pill">{corr} corresponding author</span>
+      <span class="pill"><span id="n-all">{total}</span> articles</span>
+      <span class="pill"><span id="n-first">{first}</span> first author</span>
+      <span class="pill"><span id="n-corr">{corr}</span> corresponding author</span>
       <a class="pill" href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar ↗</a>
     </div>
   </Hero>
@@ -45,45 +25,21 @@ let n = total + 1;
       <input id="q" type="search" placeholder="Search by title, authors or journal…" aria-label="Search publications">
       <label><input type="checkbox" id="fc"> <i class="dot c"></i>Corresponding</label>
       <label><input type="checkbox" id="ff"> <i class="dot f"></i>First author</label>
-      <div class="years">
-        <button class="on" data-y="all">All</button>
-        {data.map((y) => <button data-y={y.year}>{y.year}</button>)}
-      </div>
+      <div class="years" set:html={yearsHtml(data)} />
     </div>
   </div>
 
   <section class="tight">
     <div class="wrap">
-      {data.map((y) => (
-        <div class="year" data-year={y.year}>
-          <h2>{y.year}</h2>
-          <ol>
-            {y.articles.map((a) => {
-              n -= 1;
-              return (
-                <li data-c={a.Corresponding_Author === "Y" ? "1" : ""} data-f={a["1st_author"] === "Y" ? "1" : ""} data-t={`${a.title} ${a.authors} ${a.journal}`.toLowerCase()}>
-                  <span class="no">{n}</span>
-                  <div>
-                    <a class="t" href={a.link} target="_blank" rel="noopener">{a.title}</a>
-                    <div class="au" set:html={authorsHtml(a)} />
-                    <div class="jr">
-                      {a.journal}
-                      {a["1st_author"] === "Y" && <span class="flag f">First author</span>}
-                      {a.Corresponding_Author === "Y" && <span class="flag c">Corresponding</span>}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      ))}
+      <div id="list" set:html={listHtml(data)} />
       <p id="none" hidden>No publications match your search.</p>
     </div>
   </section>
 </Base>
 
 <script>
+  import { load, counts, yearsHtml, listHtml } from "../lib/pubs";
+
   const q = document.getElementById("q") as HTMLInputElement;
   const fc = document.getElementById("fc") as HTMLInputElement;
   const ff = document.getElementById("ff") as HTMLInputElement;
@@ -107,14 +63,34 @@ let n = total + 1;
   q.addEventListener("input", apply);
   fc.addEventListener("change", apply);
   ff.addEventListener("change", apply);
-  document.querySelectorAll<HTMLButtonElement>(".years button").forEach((b) =>
-    b.addEventListener("click", () => {
-      document.querySelectorAll(".years button").forEach((x) => x.classList.remove("on"));
-      b.classList.add("on");
-      year = b.dataset.y!;
-      apply();
-    })
-  );
+  const years = document.querySelector(".years")!;
+  const pick = (y: string) => {
+    year = y;
+    years.querySelectorAll<HTMLElement>("button").forEach((b) => b.classList.toggle("on", b.dataset.y === y));
+  };
+  years.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest("button");
+    if (!b) return;
+    pick(b.dataset.y!);
+    apply();
+  });
+
+  // Live update: replace the built-in list when the gist is newer, keeping the visitor's filters.
+  load(10000).then((d) => {
+    if (!d) return;
+    const list = document.getElementById("list")!;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = listHtml(d);
+    if (tmp.innerHTML === list.innerHTML) return;
+    list.innerHTML = tmp.innerHTML;
+    years.innerHTML = yearsHtml(d);
+    const c = counts(d);
+    document.getElementById("n-all")!.textContent = String(c.total);
+    document.getElementById("n-first")!.textContent = String(c.first);
+    document.getElementById("n-corr")!.textContent = String(c.corr);
+    pick(d.some((y) => y.year === year) ? year : "all");
+    apply();
+  });
 </script>
 
 <style>
@@ -124,30 +100,30 @@ let n = total + 1;
   #q:focus{border-color:var(--violet)}
   label{font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;cursor:pointer}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .dot.c,.flag.c{background:#fde8ef;color:#c23a6b}
+  .dot.c,#list :global(.flag.c){background:#fde8ef;color:#c23a6b}
   .dot.c{background:var(--pink)}
   .dot.f{background:var(--violet)}
   .years{display:flex;gap:4px;overflow-x:auto;flex:1 1 100%}
-  .years button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .years button:hover{color:var(--violet)}
-  .years button.on{background:var(--grad);color:#fff}
-  .year[hidden],li[hidden]{display:none!important}
-  .year{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
-  .year h2{font-size:30px;color:var(--violet);position:sticky;top:200px;align-self:start}
-  ol{list-style:none;margin:0;padding:0}
-  li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0}
-  li + li{border-top:1px dashed var(--line)}
-  .no{font-size:12px;color:var(--muted);padding-top:3px}
-  .t{font-weight:600;text-decoration:none;color:var(--ink);line-height:1.45}
-  .t:hover{color:var(--violet)}
-  .au{font-size:14px;color:var(--ink-2);margin-top:3px}
-  .au :global(b){color:var(--ink)}
-  .jr{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
-  .flag{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin-left:8px;white-space:nowrap}
-  .flag.f{background:#f1f0fb;color:var(--violet)}
+  .years :global(button){font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .years :global(button:hover){color:var(--violet)}
+  .years :global(button.on){background:var(--grad);color:#fff}
+  #list :global(.year[hidden]),#list :global(li[hidden]){display:none!important}
+  #list :global(.year){display:grid;grid-template-columns:110px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+  #list :global(.year h2){font-size:30px;color:var(--violet);position:sticky;top:200px;align-self:start}
+  #list :global(ol){list-style:none;margin:0;padding:0}
+  #list :global(li){display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0}
+  #list :global(li + li){border-top:1px dashed var(--line)}
+  #list :global(.no){font-size:12px;color:var(--muted);padding-top:3px}
+  #list :global(.t){font-weight:600;text-decoration:none;color:var(--ink);line-height:1.45}
+  #list :global(.t:hover){color:var(--violet)}
+  #list :global(.au){font-size:14px;color:var(--ink-2);margin-top:3px}
+  #list :global(.au b){color:var(--ink)}
+  #list :global(.jr){font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
+  #list :global(.flag){font-style:normal;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin-left:8px;white-space:nowrap}
+  #list :global(.flag.f){background:#f1f0fb;color:var(--violet)}
   #none{color:var(--muted);padding:40px 0;text-align:center}
   @media (max-width:900px){
-    .year{grid-template-columns:1fr;gap:6px}
-    .year h2{position:static}
+    #list :global(.year){grid-template-columns:1fr;gap:6px}
+    #list :global(.year h2){position:static}
   }
 </style>
