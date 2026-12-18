@@ -37,7 +37,7 @@ const tools = [
   </Hero>
 
   <nav class="toc"><div class="wrap">
-    <a href="#approach">Approach</a><a href="#bands-sec">Seeing the bands</a><a href="#topics">Research topics</a><a href="#q2d">Quasi-2D materials</a><a href="#ai">AI-driven discovery</a><a href="#toolbox">Toolbox</a><a href="#devices">Devices</a>
+    <a href="#approach">Approach</a><a href="#bands-sec">Seeing the bands</a><a href="#topics">Research topics</a><a href="#q2d">Quasi-2D materials</a><a href="#ai">AI-driven discovery</a><a href="#toolbox">Toolbox</a><a href="#beamtime">Synchrotron</a><a href="#devices">Devices</a>
   </div></nav>
 
   <section id="approach">
@@ -177,7 +177,7 @@ const tools = [
         ))}
       </div>
 
-      <div class="sync">
+      <div class="sync" id="beamtime">
         <div class="sync-head">
           <div class="eyebrow">Beyond the lab</div>
           <h3>Synchrotron beamtime</h3>
@@ -322,7 +322,7 @@ const tools = [
   .tool:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(15,27,45,.4)}
   .tool img{width:100%;aspect-ratio:5/6;object-fit:contain;padding:14px 10px 8px}
 
-  .sync{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+  .sync{scroll-margin-top:150px;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
   .sync-head{max-width:760px;margin-bottom:30px}
   .sync-head h3{font-size:28px;margin:6px 0 10px}
   .sync-head p{font-size:15px;color:var(--muted);margin:0}

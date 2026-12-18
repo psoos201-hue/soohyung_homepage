@@ -48,6 +48,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:10}
 .toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
 .toc a{white-space:nowrap;text-decoration:none;font-size:14px;color:var(--muted);padding:6px 14px;border-radius:999px}
+.toc ~ section[id]{scroll-margin-top:78px}
 .toc a:hover{background:#f1f0fb;color:var(--violet)}
 
 section{padding:88px 0}
