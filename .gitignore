@@ -3,9 +3,6 @@ dist/
 .astro/
 _수집/
 
-# Unpublished work (Ha Aelim chromism, Pak Sooyeon crystals): keep out of the public repo until the papers are out.
-# The Research page hides these highlight cards automatically when the images are missing.
-public/img/research/h1.jpg
-public/img/research/h2.jpg
+# Unused copies of research stills: not needed on the site.
 public/img/research/V2.jpg
 public/img/research/V3.jpg
