@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+---
+<Base title="Contact" active="contact">
+  <Hero eyebrow="Contact" small>
+    <h1>Get in <em>touch</em></h1>
+  </Hero>
+
+  <section>
+    <div class="wrap split fill">
+      <div class="addr">
+        <div class="eyebrow">Address</div>
+        <h2>Prof. Dr. Soohyung Park</h2>
+        <p class="lead-gap">Department of Physics<br>University of Seoul (UOS)<br>163 Seoulsiripdae-ro, Dongdaemun-gu<br>Seoul 02504, Republic of Korea</p>
+        <dl>
+          <dt>Tel</dt><dd>+82-2-2640-2647</dd>
+          <dt>E-mail</dt><dd><a href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a></dd>
+        </dl>
+        <a class="btn ghost" href="https://maps.google.com/?q=37.585354,127.057533" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+      <div class="map">
+        <iframe title="Map: University of Seoul" src="https://maps.google.com/maps?hl=en&q=37.585354,127.057533&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  dl{display:grid;grid-template-columns:80px 1fr;gap:8px 12px;margin:0 0 28px;font-size:15px}
+  dt{color:var(--muted)}
+  dd{margin:0}
+  dd a{color:var(--violet);text-decoration:none}
+  .map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(15,27,45,.35);min-height:340px;background:#eef}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+</style>

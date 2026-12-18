@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+
+const career = [
+  ["2026 – Now", "Assistant Professor, Department of Physics, University of Seoul", ["uos"]],
+  ["2022 – 2026", "Associate Professor, University of Science and Technology (UST) · Excellence in Teaching Award 2024", ["ust"]],
+  ["2024 – 2026", "Principal Research Scientist, Advanced Analysis Center, KIST", ["kist"]],
+  ["2019 – 2024", "Senior Research Scientist, Advanced Analysis Center, KIST", ["kist"]],
+  ["2017 – 2019", "Postdoctoral researcher with Prof. Norbert Koch, HZB & Humboldt-Universität zu Berlin", ["hzb", "hu"]],
+  ["2017", "Ph.D. in Physics, Yonsei University (advisor: Prof. Yeonjin Yi)", ["yonsei"]],
+];
+const activities = [
+  ["Samsung Display fellowship", "2015 – 2017", ["samsung"]],
+  ["Alexander von Humboldt fellowship", "2017 – 2019", ["avh"]],
+  ["Editorial Board Member, Applied Science and Convergence Technology", "2019 – Now", ["asct"]],
+  ["Academic Committee Member, Korean Physical Society (KPS)", "2019 – Now", ["kps"]],
+];
+// Institution marks. Add a file here and its key to a career/activity row to show it.
+const ci = {
+  uos: { src: "/img/uos/uos_signature_h.svg", alt: "University of Seoul", w: 150 },
+  kist: { src: "/img/ci/kist.png", alt: "KIST", w: 130 },
+  hzb: { src: "/img/ci/hzb.svg", alt: "Helmholtz-Zentrum Berlin", w: 92 },
+  hu: { src: "/img/ci/hu.svg", alt: "Humboldt-Universität zu Berlin", w: 52 },
+  yonsei: { src: "/img/ci/yonsei_mark.png", alt: "Yonsei University", w: 130 },
+  ust: { src: "/img/ci/ust.png", alt: "University of Science and Technology", w: 150 },
+  // AvH: use confirmed OK by S. Park (2026-12-18)
+  avh: { src: "/img/ci/avh.svg", alt: "Alexander von Humboldt Foundation", w: 120 },
+  asct: { src: "/img/ci/asct.png", alt: "ASCT", w: 76 },
+  kps: { src: "/img/ci/kps.jpg", alt: "Korean Physical Society", w: 120 },
+  samsung: { src: "/img/project/logo_samsung.png", alt: "Samsung", w: 92 },
+};
+const links = [
+  ["ORCID", "https://orcid.org/0000-0002-6589-7045"],
+  ["Google Scholar", "http://scholar.google.com/citations?user=w3N4YdYAAAAJ&hl=ko"],
+  ["ResearchGate", "https://www.researchgate.net/profile/Soohyung-Park"],
+  ["CV (PDF)", "https://drive.google.com/file/d/1Vkuv6u_2-1wd234UysUBrkEEe3lMZcVs/view?usp=sharing"],
+];
+---
+<Base title="Prof. Soohyung Park" active="prof">
+  <Hero eyebrow="Principal investigator" small>
+    <h1>Prof. Dr. <em>Soohyung Park</em></h1>
+  </Hero>
+
+  <section>
+    <div class="wrap profile">
+      <aside>
+        <img class="photo" src="/img/prof/park.jpg" alt="Soohyung Park">
+        <div class="contact">
+          <b>Department of Physics<br>University of Seoul</b>
+          163 Seoulsiripdae-ro, Dongdaemun-gu<br>Seoul 02504, Republic of Korea<br>
+          Tel. +82-2-2640-2647<br>
+          <a href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a>
+        </div>
+        <div class="links">
+          {links.map(([l, h]) => <a href={h} target="_blank" rel="noopener">{l} ↗</a>)}
+        </div>
+      </aside>
+      <div>
+        <div class="eyebrow">Biography</div>
+        <p class="bio">Prof. Soohyung Park is the principal investigator of the Advanced Photoelectron Spectroscopy Laboratory for Semiconducting Materials and Electronic Structure (APSL) in the Department of Physics at the University of Seoul. He received his Ph.D. in Physics from Yonsei University (South Korea) in 2017 under the supervision of Prof. Yeonjin Yi, focusing on ultraviolet and X-ray photoelectron spectroscopy of organic semiconductors and photovoltaics, supported by a Samsung Display research scholarship. He then joined the Helmholtz-Zentrum Berlin (HZB) and Humboldt-Universität zu Berlin as a postdoctoral researcher with Prof. Norbert Koch, supported by a Research Fellowship from the Alexander von Humboldt Foundation, where he began investigating the electronic structure of two-dimensional materials and their interfaces.</p>
+        <p class="bio">In 2019, he joined the Korea Institute of Science and Technology (KIST) as a Senior Research Scientist at the Advanced Analysis Center and was promoted to Principal Research Scientist in 2024. From 2022 to 2026, he also served as an Associate Professor at the University of Science and Technology (UST), receiving the UST Excellence in Teaching Award in 2024. In September 2026, he joined the University of Seoul as an Assistant Professor.</p>
+
+        <div class="eyebrow" style="margin-top:44px">Career</div>
+        <ol class="timeline">
+          {career.map(([y, t, c]) => <li><div><span>{y}</span>{t}</div>{c && <div class="cis">{c.map((k) => <img class="ci" src={ci[k].src} alt={ci[k].alt} width={ci[k].w} loading="lazy">)}</div>}</li>)}
+        </ol>
+
+        <div class="eyebrow" style="margin-top:44px">Scientific activities</div>
+        <ul class="acts">
+          {activities.map(([t, y, c]) => <li><em>{y}</em><span>{t}</span>{c && <div class="cis">{c.map((k) => <img class="ci" src={ci[k].src} alt={ci[k].alt} width={ci[k].w} loading="lazy">)}</div>}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .profile{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+  aside{position:sticky;top:96px}
+  .photo{width:100%;border-radius:var(--r);aspect-ratio:413/505;object-fit:cover;box-shadow:0 24px 50px -30px rgba(15,27,45,.45)}
+  .contact{margin-top:22px;font-size:14px;color:var(--ink-2);line-height:1.65}
+  .contact b{display:block;color:var(--ink);margin-bottom:6px}
+  .contact a{color:var(--violet);text-decoration:none}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .links a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+  .links a:hover{border-color:var(--violet);color:var(--violet)}
+  .bio{font-size:16.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .cis{display:flex;align-items:center;gap:12px;flex:none}
+  .ci{display:block;height:auto;flex:none}
+  .timeline li{display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative;padding:0 0 18px 26px;color:var(--ink-2);font-size:15px}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--violet)}
+  .timeline li:first-child::before{background:var(--violet)}
+  .timeline span{display:block;font-weight:600;color:var(--ink);font-size:13.5px}
+  .acts{list-style:none;margin:0;padding:0}
+  .acts li{display:flex;align-items:center;gap:18px;min-height:68px;padding:4px 0;line-height:1.5;border-bottom:1px solid var(--line);font-size:15px}
+  .acts li span{flex:1}
+  .acts .cis{justify-content:flex-end}
+  .acts em{flex:none;width:92px;font-style:normal;color:var(--muted);white-space:nowrap}
+  @media (max-width:900px){
+    .profile{grid-template-columns:1fr;gap:36px}
+    aside{position:static;max-width:340px}
+    .bio{text-align:left}
+    .timeline li{flex-direction:column;align-items:flex-start;gap:8px}
+    .timeline .ci{max-width:120px}
+    .acts .cis{display:none}
+    .acts li{min-height:0;padding:12px 0}
+  }
+</style>

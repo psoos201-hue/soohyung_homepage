@@ -1,0 +1,34 @@
+---
+interface Props { eyebrow?: string; small?: boolean }
+const { eyebrow, small = false } = Astro.props;
+---
+<div class:list={["hero", { small }]}>
+  <svg class="bands" preserveAspectRatio="none" viewBox="0 0 1200 600" aria-hidden="true" data-bands></svg>
+  <div class="wrap">
+    {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+    <slot />
+  </div>
+</div>
+<script>
+  // faint band-structure curves: conduction bands (minima at k=0, above E_F) and valence bands (maxima, below E_F)
+  for (const svg of document.querySelectorAll("svg[data-bands]")) {
+    const W = 1200, H = 600, cx = 860;
+    const cols = ["#a88a4e", "#1d355e", "#d9c79e", "#005eb8"];
+    let out = "";
+    for (let x = 0; x <= W; x += 60) out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#0f1b2d" stroke-opacity=".035"/>`;
+    for (let y = 0; y <= H; y += 60) out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#0f1b2d" stroke-opacity=".035"/>`;
+    const band = (e0: number, A: number, sgn: number, c: string, w: number, per: number) => {
+      let d = "";
+      for (let x = 0; x <= W; x += 6) {
+        const k = ((x - cx) / W) * 2 * Math.PI * per;
+        const y = e0 - sgn * A * (1 - Math.cos(k));
+        d += (x ? "L" : "M") + x + "," + y.toFixed(1);
+      }
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity=".45"/>`;
+    };
+    out += band(255, 150, 1, cols[1], 2, 1.1) + band(225, 110, 1, cols[2], 1.1, 1.6) + band(200, 70, 1, cols[0], 1, 2.1);
+    out += band(355, 150, -1, cols[0], 2, 1.1) + band(385, 110, -1, cols[3], 1.1, 1.6) + band(410, 70, -1, cols[1], 1, 2.1);
+    out += `<line x1="0" y1="305" x2="${W}" y2="305" stroke="${cols[0]}" stroke-opacity=".3" stroke-dasharray="6 8"/>`;
+    svg.innerHTML = out;
+  }
+</script>

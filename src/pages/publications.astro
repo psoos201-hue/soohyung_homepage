@@ -1,0 +1,143 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import fallback from "../data/publications.json";
+
+// The list of record is the gist publications.json. Fetch it at build time; use the bundled copy if offline.
+const GIST = "https://gist.githubusercontent.com/psoos201-hue/db61ab940278318f04452b98233bc79a/raw/publications.json";
+type Article = { title: string; authors: string; journal: string; link: string; Corresponding_Author: string; "1st_author": string };
+type Year = { year: string; articles: Article[] };
+let data: Year[] = fallback as Year[];
+try {
+  const r = await fetch(GIST, { signal: AbortSignal.timeout(8000) });
+  if (r.ok) data = await r.json();
+} catch {}
+
+const total = data.reduce((n, y) => n + y.articles.length, 0);
+const corr = data.reduce((n, y) => n + y.articles.filter((a) => a.Corresponding_Author === "Y").length, 0);
+const first = data.reduce((n, y) => n + y.articles.filter((a) => a["1st_author"] === "Y").length, 0);
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const markMe = (s: string) => esc(s).replace(/S\. ?Park\*?/g, (m) => `<b>${m}</b>`);
+let n = total + 1;
+---
+<Base title="Publications" active="publications" description="Peer-reviewed publications of Prof. Soohyung Park and APSL.">
+  <Hero eyebrow="Publications" small>
+    <h1>Peer-reviewed <em>publications</em></h1>
+    <div class="pills">
+      <span class="pill">{total} articles</span>
+      <span class="pill">{first} first author</span>
+      <span class="pill">{corr} corresponding author</span>
+      <a class="pill" href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar ↗</a>
+    </div>
+  </Hero>
+
+  <div class="bar">
+    <div class="wrap">
+      <input id="q" type="search" placeholder="Search by title, authors or journal…" aria-label="Search publications">
+      <label><input type="checkbox" id="fc"> <i class="dot c"></i>Corresponding</label>
+      <label><input type="checkbox" id="ff"> <i class="dot f"></i>First author</label>
+      <div class="years">
+        <button class="on" data-y="all">All</button>
+        {data.map((y) => <button data-y={y.year}>{y.year}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="tight">
+    <div class="wrap">
+      {data.map((y) => (
+        <div class="year" data-year={y.year}>
+          <h2>{y.year}</h2>
+          <ol>
+            {y.articles.map((a) => {
+              n -= 1;
+              return (
+                <li data-c={a.Corresponding_Author === "Y" ? "1" : ""} data-f={a["1st_author"] === "Y" ? "1" : ""} data-t={`${a.title} ${a.authors} ${a.journal}`.toLowerCase()}>
+                  <span class="no">{n}</span>
+                  <div>
+                    <a class="t" href={a.link} target="_blank" rel="noopener">{a.title}</a>
+                    <div class="au" set:html={markMe(a.authors)} />
+                    <div class="jr">
+                      {a.journal}
+                      {a["1st_author"] === "Y" && <span class="flag f">First author</span>}
+                      {a.Corresponding_Author === "Y" && <span class="flag c">Corresponding</span>}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+      <p id="none" hidden>No publications match your search.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById("q") as HTMLInputElement;
+  const fc = document.getElementById("fc") as HTMLInputElement;
+  const ff = document.getElementById("ff") as HTMLInputElement;
+  let year = "all";
+  function apply() {
+    const s = q.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>(".year").forEach((y) => {
+      let k = 0;
+      const yearOk = year === "all" || y.dataset.year === year;
+      y.querySelectorAll<HTMLElement>("li").forEach((li) => {
+        const ok = yearOk && (!s || li.dataset.t!.includes(s)) && (!fc.checked || li.dataset.c) && (!ff.checked || li.dataset.f);
+        li.hidden = !ok;
+        if (ok) k++;
+      });
+      y.hidden = k === 0;
+      shown += k;
+    });
+    document.getElementById("none")!.hidden = shown > 0;
+  }
+  q.addEventListener("input", apply);
+  fc.addEventListener("change", apply);
+  ff.addEventListener("change", apply);
+  document.querySelectorAll<HTMLButtonElement>(".years button").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".years button").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+      year = b.dataset.y!;
+      apply();
+    })
+  );
+</script>
+
+<style>
+  .bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:10}
+  .bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:14px;padding-bottom:14px}
+  #q{flex:1 1 280px;font:inherit;font-size:14px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--soft);outline:none}
+  #q:focus{border-color:var(--violet)}
+  label{font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;cursor:pointer}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.c,.flag.c{background:#fde8ef;color:#c23a6b}
+  .dot.c{background:var(--pink)}
+  .dot.f{background:var(--violet)}
+  .years{display:flex;gap:4px;overflow-x:auto;flex:1 1 100%}
+  .years button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .years button:hover{color:var(--violet)}
+  .years button.on{background:var(--grad);color:#fff}
+  .year{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .year h2{font-size:30px;color:var(--violet);position:sticky;top:200px;align-self:start}
+  ol{list-style:none;margin:0;padding:0}
+  li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0}
+  li + li{border-top:1px dashed var(--line)}
+  .no{font-size:12px;color:var(--muted);padding-top:3px}
+  .t{font-weight:600;text-decoration:none;color:var(--ink);line-height:1.45}
+  .t:hover{color:var(--violet)}
+  .au{font-size:14px;color:var(--ink-2);margin-top:3px}
+  .au :global(b){color:var(--ink)}
+  .jr{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
+  .flag{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin-left:8px;white-space:nowrap}
+  .flag.f{background:#f1f0fb;color:var(--violet)}
+  #none{color:var(--muted);padding:40px 0;text-align:center}
+  @media (max-width:900px){
+    .year{grid-template-columns:1fr;gap:6px}
+    .year h2{position:static}
+  }
+</style>

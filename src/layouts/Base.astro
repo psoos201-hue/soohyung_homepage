@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+interface Props { title: string; description?: string; active?: string }
+const { title, description = "Advanced Photoelectron Spectroscopy Laboratory (APSL), Department of Physics, University of Seoul.", active = "" } = Astro.props;
+const menu = [
+  ["Home", "/", "home"],
+  ["Prof. Soohyung Park", "/prof-soohyung-park/", "prof"],
+  ["Research", "/research/", "research"],
+  ["Publications", "/publications/", "publications"],
+  ["People", "/people/", "people"],
+  ["Opportunity", "/opportunity/", "opportunity"],
+  ["Project", "/project/", "project"],
+  ["Contact", "/contact/", "contact"],
+];
+const fullTitle = title === "Home" ? "Soohyung Lab · APSL, University of Seoul" : `${title} · Soohyung Lab`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Soohyung Lab</a>
+      <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+      <nav class="menu">
+        {menu.map(([label, href, key]) => <a href={href} class={key === active ? "on" : ""}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="f-brand">
+          <a class="f-lab" href="/"><img src="/favicon.svg" alt="" width="48" height="48"><span><b>Soohyung Lab</b><small>APSL</small></span></a>
+          <a class="f-uos" href="https://www.uos.ac.kr" target="_blank" rel="noopener"><img src="/img/uos/uos_signature_h.svg" alt="University of Seoul" width="170" height="28"></a>
+        </div>
+        <div>
+          <span class="f-label">Address</span>
+          <p>Department of Physics, University of Seoul<br>163 Seoulsiripdae-ro, Dongdaemun-gu<br>Seoul 02504, Republic of Korea</p>
+        </div>
+        <div>
+          <span class="f-label">Contact</span>
+          <p><a href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a><br>Tel. +82-2-2640-2647</p>
+          <p class="f-links">
+            <a href="https://orcid.org/0000-0002-6589-7045" target="_blank" rel="noopener">ORCID</a>
+            <a href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          </p>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© {new Date().getFullYear()} Soohyung Park. All rights reserved. The content of these pages (text, images and graphics) may not be copied, distributed or changed for commercial purposes.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

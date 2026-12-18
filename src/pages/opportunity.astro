@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+
+const topics = [
+  "Photoelectron and inverse photoelectron spectroscopy (UPS, XPS, IPES, ARPES) of semiconductors and their interfaces",
+  "Electronic structure of 2D and quasi-2D materials (2D perovskites, metal–organic chalcogenides) for optoelectronic devices",
+  "New light-emitting materials and devices based on multi-dimensional materials",
+  "AI-based spectrum interpretation and materials design for semiconductors and beyond",
+];
+const positions = [
+  ["Undergraduate internship", "Students interested in experimental condensed matter physics gain hands-on experience in sample preparation, photoelectron spectroscopy and data analysis.", "var(--cyan)"],
+  ["M.S. and Ph.D. programs", "Graduate students (M.S., Ph.D., integrated) lead their own projects with advanced spectroscopy, synchrotron experiments and international collaborations.", "var(--violet)"],
+  ["Postdoctoral researchers", "We welcome applicants with experience in photoelectron spectroscopy, 2D and quasi-2D materials, optoelectronic devices or machine learning for materials.", "var(--green)"],
+];
+---
+<Base title="Opportunity" active="opportunity">
+  <Hero eyebrow="Opportunity" small>
+    <h1>Join <em>APSL</em></h1>
+    <p class="lead">We are always looking for talented and motivated undergraduate students, graduate students and postdoctoral researchers who are passionate about semiconducting materials and their electronic structure.</p>
+  </Hero>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Open positions</div>
+      <h2>Ways to work with us</h2>
+      <div class="grid3 pos">
+        {positions.map(([t, d, c]) => (
+          <article class="card" style={`--c:${c}`}><div class="body"><h3>{t}</h3><p>{d}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split fill">
+      <div>
+        <div class="eyebrow">Research topics</div>
+        <h2>What you would work on</h2>
+        <p class="lead-gap">The Advanced Photoelectron Spectroscopy Laboratory at the University of Seoul is a dynamic and creative research team. See the <a href="/research/">Research</a> page for details.</p>
+        <ul class="topics">{topics.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="apply">
+        <div class="eyebrow">How to apply</div>
+        <h3>Send us your CV</h3>
+        <p>Please send your CV and a brief statement of your research interests to Prof. Dr. Soohyung Park.</p>
+        <a class="btn" href="mailto:soohyung.park@uos.ac.kr?subject=APSL%20application">soohyung.park@uos.ac.kr</a>
+        <div class="req">
+          <b>Requirements</b>
+          <ul>
+            <li>Academic background in physics, electronic engineering, materials science or a related field</li>
+            <li>Proficiency in spoken and written English or Korean</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pos{margin-top:36px}
+  .pos .card{border-top:4px solid var(--c)}
+  .pos h3{margin-bottom:10px}
+  .pos p{font-size:15px;margin:0}
+  .topics{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .topics li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 40px;position:relative;font-size:15px;color:var(--ink-2)}
+  .topics li::before{content:"";position:absolute;left:16px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+  .split a{color:var(--violet)}
+  .apply{display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 30px 60px -36px color-mix(in srgb,var(--violet) 45%,transparent)}
+    .apply h3{font-size:28px;margin-bottom:12px}
+    .apply .btn{margin:6px 0 26px;color:#fff}
+  .req{border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--ink-2)}
+  .req b{color:var(--ink)}
+  .req ul{margin:8px 0 0;padding-left:18px}
+  .req li{margin-bottom:6px}
+</style>

@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+
+const members = [
+  { name: "Seunghwan Kim", role: "Integrated M.S.–Ph.D. student", topic: "Quasi-2D devices", img: "seunghwan_kim" },
+  { name: "Pak Sooyeon", role: "Integrated M.S.–Ph.D. student", topic: "2D perovskite single crystals", img: "sooyeon_pak" },
+  { name: "Seung-han Hong", role: "Integrated M.S.–Ph.D. student", topic: "AI-based spectrum analysis", img: "seunghan_hong" },
+];
+const alumni = [
+  { name: "AhYoung Kim", now: "Samsung Electronics", img: "ahyoung_kim", left: 2021 },
+  { name: "Geon Sim", now: "Samsung Electronics", img: "geon_sim", left: 2021 },
+  { name: "Habin Kang", now: "Samsung Electronics", img: "habin_kang", left: 2022 },
+  { name: "Dongguen Shin", now: "Chonnam National University", img: "dongguen_shin", left: 2023, email: "dongguen.shin@jnu.ac.kr" },
+  { name: "Namhee Kwon", now: "Hanwha", img: "namhee_kwon", left: 2023 },
+  { name: "Wonsik Kim", now: "Sookmyung Women's University", img: "wonsik_kim", left: 2024 },
+  { name: "Mina Lim", now: "Samsung Electronics", img: "mina_lim", left: 2024 },
+  { name: "Kitae Kim", now: "TBA", img: "kitae_kim", left: 2025 },
+  { name: "Ha Aelim", now: "SK hynix", img: "aelim_ha", left: 2026 },
+  { name: "Yoon Eunki", now: "SK hynix", img: "eunki_yoon", left: 2026 },
+];  // order of leaving the lab; left = year left (2026-12-18)
+---
+<Base title="People" active="people">
+  <Hero eyebrow="People" small>
+    <h1>The <em>team</em></h1>
+  </Hero>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Leader</div>
+      <div class="leader">
+        <a href="/prof-soohyung-park/"><img src="/img/people/soohyung_park.jpg" alt="Soohyung Park" loading="lazy"></a>
+        <div>
+          <h2>Prof. Dr. Soohyung Park</h2>
+          <p class="role">Principal investigator · Assistant Professor of Physics</p>
+          <p><a class="mail" href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a></p>
+          <a class="more" href="/prof-soohyung-park/">Biography →</a>
+        </div>
+        <ul class="ext">
+          <li><a href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ&amp;hl=ko" target="_blank" rel="noopener"><b>Google Scholar</b><span>Publications and citations</span><i>↗</i></a></li>
+          <li><a href="https://orcid.org/0000-0002-6589-7045" target="_blank" rel="noopener"><b>ORCID</b><span>0000-0002-6589-7045</span><i>↗</i></a></li>
+          <li><a href="https://www.researchgate.net/profile/Soohyung-Park" target="_blank" rel="noopener"><b>ResearchGate</b><span>Research profile</span><i>↗</i></a></li>
+          <li><a href="https://drive.google.com/file/d/1Vkuv6u_2-1wd234UysUBrkEEe3lMZcVs/view?usp=sharing" target="_blank" rel="noopener"><b>CV</b><span>PDF</span><i>↗</i></a></li>
+        </ul>
+      </div>
+
+      <div class="eyebrow" style="margin-top:72px">Researchers &amp; students</div>
+      <div class="grid4 people">
+        {members.map((m) => (
+          <article class="person">
+            <img src={`/img/people/${m.img}.jpg`} alt={m.name} loading="lazy">
+            <div class="info">
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p class="topic">{m.topic}</p>
+            </div>
+          </article>
+        ))}
+        <a class="person join" href="/opportunity/">
+          <div><b>+</b><h3>Join us</h3><p>Undergraduate interns, graduate students and postdocs are welcome.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="eyebrow">Alumni</div>
+      <div class="alumni">
+        {alumni.map((a) => (
+          <div class="al">
+            <img src={`/img/people/${a.img}.jpg`} alt={a.name} loading="lazy">
+            <div><b>{a.name}{a.left && <em class="yr"> ({a.left})</em>}</b><span>{a.now}</span>{a.email && <a href={`mailto:${a.email}`}>{a.email}</a>}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">At KIST</div>
+      <figure class="figure group"><img src="/img/people/kist_group.jpg" alt="Group photo at KIST" loading="lazy"></figure>
+      <div class="eyebrow" style="margin-top:56px">At UOS</div>
+      <figure class="figure group"><img src="/img/people/uos_group.jpg" alt="Group photo at the University of Seoul" loading="lazy"></figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .leader{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 36px 22px 22px;transition:box-shadow .25s}
+  .ext{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid var(--line)}
+  .ext li + li{border-top:1px solid var(--line)}
+  .ext a{display:flex;align-items:center;gap:12px;padding:12px 4px;text-decoration:none;font-size:14.5px;color:var(--ink)}
+  .ext b{width:120px;flex:none;font-weight:600}
+  .ext span{flex:1;font-size:13px;color:var(--muted)}
+  .ext i{font-style:normal;color:var(--violet)}
+  .ext a:hover b{color:var(--violet)}
+  .leader .mail{color:inherit;text-decoration:none}
+  .leader:hover{box-shadow:0 24px 50px -28px rgba(15,27,45,.4)}
+  .leader img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+  .leader h2{font-size:30px}
+  .role{color:var(--violet);font-weight:600;font-size:14px;margin:6px 0 10px}
+  .more{font-size:14px;color:var(--violet);text-decoration:none}
+  .people{margin-top:8px}
+  .person{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .person img{aspect-ratio:3/4;object-fit:cover;width:100%;object-position:center 20%}
+  .person .info{padding:18px 18px 20px}
+  .person h3{font-size:19px}
+  .person .role{margin:4px 0 8px}
+  .topic{font-size:14px;margin-bottom:10px}
+  .person a{font-size:13px;color:var(--muted);text-decoration:none;word-break:break-all}
+  .person a:hover{color:var(--violet)}
+  .join{text-decoration:none;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#faf6ec,#eef3fa);border-style:dashed}
+  .join b{font:600 40px/1 Newsreader,serif;color:var(--violet)}
+  .join h3{margin:8px 0 6px}
+  .join p{font-size:14px;margin:0}
+  .alumni{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .al{display:flex;flex-direction:column;gap:10px}
+  .al img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:14px;filter:grayscale(.15)}
+  .al b{display:block;font-size:15px}
+  .al .yr{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+  .al span{display:block;font-size:13px;color:var(--muted)}
+  .al a{font-size:12px;color:var(--muted);text-decoration:none}
+  .group{padding:10px}
+  .group img{border-radius:10px}
+  @media (max-width:900px){
+    .leader{grid-template-columns:120px 1fr;gap:20px}
+    .ext{grid-column:1 / -1;padding-left:0;border-left:0}
+    .leader p{overflow-wrap:anywhere}
+    .leader h2{font-size:22px}
+    .alumni{grid-template-columns:repeat(2,1fr)}
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+
+const projects = [
+  { title: "Development of Low-Energy Angle-Resolved Inverse Photoemission Spectroscopy (LEARIPS) and Investigation of Rashba–Dresselhaus Effects in 2D Perovskites", years: "2025 – 2027", funder: "National Research Foundation of Korea · JSPS", role: "PI", logos: ["nrf", "jsps"], c: "var(--violet)" },
+  { title: "Development of Advanced Analytical Methodologies for Novel Semiconductor Materials using Photoelectron Spectroscopy and X-ray Absorption Spectroscopy (XAS)", years: "2024 – 2026", funder: "Samsung Electronics", role: "PI", logos: ["samsung"], c: "#1428a0" },
+  { title: "Development of M3D Semiconductor Devices through Intelligent Research Design and Machine Learning-based Optimization", years: "2024 – 2029", funder: "National Research Foundation of Korea", role: "PI", logos: ["nrf"], c: "var(--cyan)" },
+  { title: "High-Performance Lithium Secondary Batteries based on Full-Lifecycle Materials–Process Data and Intelligent Research Design", years: "2025 – 2028", funder: "National Research Foundation of Korea", role: "PI", logos: ["nrf"], c: "var(--green)" },
+];
+---
+<Base title="Project" active="project">
+  <Hero eyebrow="Project" small>
+    <h1>Ongoing <em>projects</em></h1>
+  </Hero>
+
+  <section>
+    <div class="wrap list">
+      {projects.map((p) => (
+        <article class="proj" style={`--c:${p.c}`}>
+          <div class="meta">
+            <span class="yr">{p.years}</span>
+            <span class="role">{p.role}</span>
+          </div>
+          <div class="txt">
+            <h3>{p.title}</h3>
+            <p>{p.funder}</p>
+          </div>
+          <div class="logo">{p.logos.map((l) => <img class={l} src={`/img/project/logo_${l}.png`} alt={l === "samsung" ? "Samsung" : l.toUpperCase()} loading="lazy">)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list{display:grid;gap:18px}
+  .proj{display:grid;grid-template-columns:150px 1fr 220px;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r);padding:26px 28px}
+  .yr{display:block;font:600 18px Newsreader,serif}
+  .role{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f1f0fb;color:var(--violet)}
+  .txt h3{font-size:19px;line-height:1.4}
+  .txt p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+  .logo{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .logo img{display:block;height:auto;max-width:100%}
+  .logo .nrf{width:180px}
+  .logo .jsps{width:220px}
+  .logo .samsung{width:170px}
+  @media (max-width:900px){
+    .proj{grid-template-columns:1fr;gap:14px}
+    .logo{align-items:flex-start;gap:12px}
+    .logo .nrf{width:140px}
+    .logo .jsps{width:180px}
+    .logo .samsung{width:130px}
+  }
+</style>
