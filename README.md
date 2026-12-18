@@ -2,7 +2,7 @@
 
 Source of the website of the **Advanced Photoelectron Spectroscopy Laboratory (APSL)**, led by Prof. Soohyung Park at the Department of Physics, University of Seoul.
 
-**Website:** [www.soohyunglab.kr](http://www.soohyunglab.kr)
+**Website:** [www.soohyunglab.kr](https://www.soohyunglab.kr)
 
 We study the electronic structure of next-generation semiconductors (2D materials, perovskites, organic and molecular semiconductors) with photoelectron and inverse photoemission spectroscopy, and use it to design better materials and devices.
 
