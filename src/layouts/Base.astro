@@ -58,6 +58,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
+  {active === "home" && <meta name="naver-site-verification" content="8b19f67948e41813f2e3e6209e3ac4343c09898a" />}
   <meta name="description" content={description}>
   <link rel="canonical" href={here}>
   <link rel="alternate" hreflang="en" href={SITE + path}>
