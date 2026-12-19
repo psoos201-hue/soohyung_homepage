@@ -139,9 +139,9 @@ footer .copy{margin-top:20px;padding-top:14px;border-top:1px solid color-mix(in 
   header.nav .wrap{max-width:998px;padding:0 22px}
   .brand{font-size:19px}
   .brand,.menu a{white-space:nowrap}
-  .menu{font-size:15px;gap:21px}
+  .menu{font-size:15px;gap:18px}
   html[lang=ko] .menu{gap:40px}
-  .lang{margin-left:18px}
+  .lang{margin-left:0}
   section{padding:68px 0}
   .hero .wrap{padding:50px 28px 54px}
   .hero.small .wrap{padding:42px 28px 40px}
@@ -154,5 +154,5 @@ footer .copy{margin-top:20px;padding-top:14px;border-top:1px solid color-mix(in 
 @media (min-width:901px) and (max-width:1010px){
   .menu{font-size:14px;gap:13px}
   html[lang=ko] .menu{font-size:15px;gap:30px}
-  .lang{margin-left:12px}
+  .lang{margin-left:0}
 }
