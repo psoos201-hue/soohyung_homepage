@@ -113,13 +113,13 @@ const alumni = [
   .join b{font:600 40px/1 Newsreader,serif;color:var(--violet)}
   .join h3{margin:8px 0 6px}
   .join p{font-size:14px;margin:0}
-  .alumni{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .alumni{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
   .al{display:flex;flex-direction:column;gap:10px}
   .al img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:14px;filter:grayscale(.15)}
   .al b{display:block;font-size:15px}
   .al .yr{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
   .al span{display:block;font-size:13px;color:var(--muted)}
-  .al a{font-size:12px;color:var(--muted);text-decoration:none}
+  .al a{overflow-wrap:anywhere;font-size:12px;color:var(--muted);text-decoration:none}
   .group{padding:10px}
   .group img{border-radius:10px}
   @media (max-width:900px){
@@ -127,6 +127,6 @@ const alumni = [
     .ext{grid-column:1 / -1;padding-left:0;border-left:0}
     .leader p{overflow-wrap:anywhere}
     .leader h2{font-size:22px}
-    .alumni{grid-template-columns:repeat(2,1fr)}
+    .alumni{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 </style>
