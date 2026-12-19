@@ -2,59 +2,62 @@
 import fs from "node:fs";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import { lang } from "../lib/i18n";
+
+const { ko, t, L } = lang(Astro.url);
 
 // A highlight is shown only when its image exists in public/img/research/.
 const highlights = [
-  { href: "https://youtube.com/shorts/W6-qqbmTil0", img: "h2", badge: "Watch", video: true, title: "Multicolor chromism", text: "Solution-processed 2D perovskite films that change color reversibly.", who: "Ha Aelim" },
-  { href: "https://youtu.be/6pfeBlSVAxY", img: "h1", badge: "Watch", video: true, title: "2D perovskite single crystals", text: "Growing layered perovskite crystals from solution.", who: "Pak Sooyeon" },
-  { href: "https://doi.org/10.1021/acsami.5c15192", img: "h3", badge: "Cover · ACS AMI", video: false, title: "Novel quasi-2D materials", text: "Featured on the cover of ACS Appl. Mater. Interfaces (Dec 2025).", who: "Seunghwan Kim" },
-  { href: "https://youtube.com/shorts/CU9lkPsxbjc", img: "h4", badge: "Watch", video: true, title: "Momentum-resolved electrons", text: "Electronic structure of organic/2D-material systems.", who: "Seung-han Hong" },
+  { href: "https://youtube.com/shorts/W6-qqbmTil0", img: "h2", badge: t("Watch", "영상"), video: true, title: t("Multicolor chromism", "다색 변색(chromism)"), text: t("Solution-processed 2D perovskite films that change color reversibly.", "색이 가역적으로 바뀌는 용액 공정 2D 페로브스카이트 박막."), who: t("Ha Aelim", "하애림") },
+  { href: "https://youtu.be/6pfeBlSVAxY", img: "h1", badge: t("Watch", "영상"), video: true, title: t("2D perovskite single crystals", "2D 페로브스카이트 단결정"), text: t("Growing layered perovskite crystals from solution.", "용액에서 성장시키는 층상 페로브스카이트 결정."), who: t("Pak Sooyeon", "박수연") },
+  { href: "https://doi.org/10.1021/acsami.5c15192", img: "h3", badge: t("Cover · ACS AMI", "표지 · ACS AMI"), video: false, title: t("Novel quasi-2D materials", "새로운 준2차원 소재"), text: t("Featured on the cover of ACS Appl. Mater. Interfaces (Dec 2025).", "ACS Appl. Mater. Interfaces 표지 논문 (2025년 12월)."), who: t("Seunghwan Kim", "김승환") },
+  { href: "https://youtube.com/shorts/CU9lkPsxbjc", img: "h4", badge: t("Watch", "영상"), video: true, title: t("Momentum-resolved electrons", "운동량 분해 전자"), text: t("Electronic structure of organic/2D-material systems.", "유기물/2차원 소재 시스템의 전자구조."), who: t("Seung-han Hong", "홍승한") },
 ].filter((h) => fs.existsSync(`public/img/research/${h.img}.jpg`));
 const ytId = (u: string) => u.match(/(?:youtu\.be\/|shorts\/|v=)([\w-]{11})/)?.[1];
 
 const tools = [
-  ["var(--violet)", "Energy levels", "UPS / IPES"],
-  ["var(--pink)", "Light emission & dynamics", "PL / TRPL / EL"],
-  ["#3b82f6", "Crystallinity", "GIWAXS / XRD"],
-  ["var(--green)", "Morphology & surface potential", "AFM / KPFM"],
-  ["var(--amber)", "Microscopy", "SEM / TEM / STEM-EDS"],
-  ["#8b5cf6", "Calculation", "DFT / MD"],
-  ["#14b8a6", "Thin-film deposition", "ALD / CVD / Sputtering / VESD / Spin-coating"],
-  ["#f43f5e", "Device testing", "J-V-L, EQE, IPCE, photoresponsivity"],
-  ["#f97316", "Impedance spectroscopy", "Nyquist / Bode, equivalent circuits"],
+  ["var(--violet)", t("Energy levels", "에너지 준위"), "UPS / IPES"],
+  ["var(--pink)", t("Light emission & dynamics", "발광과 동역학"), "PL / TRPL / EL"],
+  ["#3b82f6", t("Crystallinity", "결정성"), "GIWAXS / XRD"],
+  ["var(--green)", t("Morphology & surface potential", "표면 형상과 표면 전위"), "AFM / KPFM"],
+  ["var(--amber)", t("Microscopy", "현미경"), "SEM / TEM / STEM-EDS"],
+  ["#8b5cf6", t("Calculation", "계산"), "DFT / MD"],
+  ["#14b8a6", t("Thin-film deposition", "박막 증착"), "ALD / CVD / Sputtering / VESD / Spin-coating"],
+  ["#f43f5e", t("Device testing", "소자 측정"), "J-V-L, EQE, IPCE, photoresponsivity"],
+  ["#f97316", t("Impedance spectroscopy", "임피던스 분광"), "Nyquist / Bode, equivalent circuits"],
 ];
+const keywords = ko
+  ? ["광전자분광(UPS·XPS·ARPES·IPES)", "방사광가속기", "2차원 반도체", "준2차원 소재", "페로브스카이트", "디스플레이 소자", "태양전지", "AI 소재 설계"]
+  : ["Photoelectron spectroscopy (UPS·XPS·ARPES·IPES)", "Synchrotron", "2D semiconductors", "Quasi-2D materials", "Perovskites", "Display devices", "Solar cells", "AI materials design"];
 ---
-<Base title="Research" active="research" description="Research at APSL: photoelectron spectroscopy of semiconductors, quasi-2D materials and AI-driven materials discovery.">
-  <Hero eyebrow="Research · APSL, University of Seoul">
-    <h1>Controlling the <em>electrical state</em> of semiconductor materials for device applications</h1>
-    <p class="lead">We measure the electronic structure of semiconductors directly with advanced photoelectron spectroscopy, and use it to design the materials and devices we want.</p>
+<Base title={t("Research", "연구 분야")} active="research" description={t("Research at APSL: photoelectron spectroscopy of semiconductors, quasi-2D materials and AI-driven materials discovery.", "서울시립대 반도체 물리 연구실(APSL)의 연구 분야: 광전자분광(UPS, XPS, IPES, ARPES)으로 본 반도체와 페로브스카이트의 전자구조, 준2차원 소재, AI 기반 반도체 소재 설계.")}>
+  <Hero eyebrow={t("Research · APSL, University of Seoul", "연구 분야 · 서울시립대학교 APSL")}>
+    <h1>{ko ? <>소자 응용을 위한 반도체 소재의 <em>전기적 상태</em> 제어</> : <>Controlling the <em>electrical state</em> of semiconductor materials for device applications</>}</h1>
+    <p class="lead">{ko ? <>첨단 광전자분광으로 반도체의 전자구조를 직접 측정하고, 이를 이용해 원하는 소재와 소자를 설계합니다.</> : <>We measure the electronic structure of semiconductors directly with advanced photoelectron spectroscopy, and use it to design the materials and devices we want.</>}</p>
     <div class="pills">
-      <span class="pill">UPS · XPS · IPES · ARPES</span>
-      <span class="pill">Quasi-2D materials</span>
-      <span class="pill">Device applications</span>
-      <span class="pill">Machine learning</span>
+      {keywords.map((k) => <span class="pill">{k}</span>)}
     </div>
   </Hero>
 
   <nav class="toc"><div class="wrap">
-    <a href="#approach">Approach</a><a href="#bands-sec">Seeing the bands</a><a href="#topics">Research topics</a><a href="#q2d">Quasi-2D materials</a><a href="#ai">AI-driven discovery</a><a href="#toolbox">Toolbox</a><a href="#beamtime">Beamlines</a><a href="#devices">Devices</a>
+    <a href="#approach">{t("Approach", "접근 방법")}</a><a href="#bands-sec">{t("Seeing the bands", "밴드 측정")}</a><a href="#topics">{t("Research topics", "연구 주제")}</a><a href="#q2d">{t("Quasi-2D materials", "준2차원 소재")}</a><a href="#ai">{t("AI-driven discovery", "AI 소재 탐색")}</a><a href="#toolbox">{t("Toolbox", "실험 장비와 방법")}</a><a href="#beamtime">{t("Beamlines", "방사광가속기")}</a><a href="#devices">{t("Devices", "소자")}</a>
   </div></nav>
 
   <section id="approach">
     <div class="wrap split">
       <div>
-        <div class="eyebrow">Our approach</div>
-        <h2>Every device comes down to conductivity</h2>
-        <p class="lead-gap">The performance of every semiconductor device — transistors, LEDs, photodetectors — comes down to how its electrical conductivity σ is controlled. Conductivity is set by two quantities: the <strong>carrier density n</strong> and the <strong>carrier mobility μ</strong>. Both are written in the material's <strong>electronic structure</strong>.</p>
-        <p>In APSL, we <strong>measure the electronic structure directly</strong> using advanced photoelectron spectroscopy, and combine these measurements with materials synthesis, device fabrication and machine learning to design semiconductors with the properties we target.</p>
+        <div class="eyebrow">{t("Our approach", "접근 방법")}</div>
+        <h2>{ko ? <>모든 전자소자는 전도도로 설명됩니다</> : <>Every device comes down to conductivity</>}</h2>
+        <p class="lead-gap">{ko ? <>트랜지스터, LED, 광검출기 등 모든 반도체 소자의 성능은 전기 전도도 σ를 어떻게 제어하느냐에 달려 있습니다. 전도도는 <strong>전하 운반자 밀도 n</strong>과 <strong>운반자 이동도 μ</strong>라는 두 양으로 정해집니다. 둘 다 소재의 <strong>전자구조</strong>에 담겨 있습니다.</> : <>The performance of every semiconductor device — transistors, LEDs, photodetectors — comes down to how its electrical conductivity σ is controlled. Conductivity is set by two quantities: the <strong>carrier density n</strong> and the <strong>carrier mobility μ</strong>. Both are written in the material's <strong>electronic structure</strong>.</>}</p>
+        <p>{ko ? <>APSL은 첨단 광전자분광으로 <strong>전자구조를 직접 측정</strong>하고, 이 측정을 소재 합성, 소자 제작, 기계학습과 결합해 목표한 성질을 가진 반도체를 설계합니다.</> : <>In APSL, we <strong>measure the electronic structure directly</strong> using advanced photoelectron spectroscopy, and combine these measurements with materials synthesis, device fabrication and machine learning to design semiconductors with the properties we target.</>}</p>
       </div>
       <div class="sigma">
         <div class="eq">σ = <b>n</b> · e · <b>μ</b></div>
         <div class="two">
-          <div class="box"><strong>Carrier density n</strong>density of states and the position of the Fermi level</div>
-          <div class="box"><strong>Mobility μ</strong>band structure and effective mass</div>
+          <div class="box"><strong>Carrier density n</strong>{t("density of states and the position of the Fermi level", "상태밀도와 페르미 준위의 위치")}</div>
+          <div class="box"><strong>Mobility μ</strong>{t("band structure and effective mass", "밴드 구조와 유효질량")}</div>
         </div>
-        <div class="foot">↑ both read directly from photoelectron spectra</div>
+        <div class="foot">{ko ? <>↑ 둘 다 광전자 스펙트럼에서 직접 읽습니다</> : <>↑ both read directly from photoelectron spectra</>}</div>
       </div>
     </div>
   </section>
@@ -62,44 +65,41 @@ const tools = [
   <section id="bands-sec" class="alt">
     <div class="wrap split rev">
       <figure class="figure">
-        <img src="/img/research/arpes.jpg?v=2" alt="ARPES band map of a WSe2 monolayer compared with DFT" loading="lazy">
-        <figcaption>Measured ARPES bands of an azimuthally disordered WSe₂ monolayer (left) compared with DFT (right).</figcaption>
+        <img src="/img/research/arpes.jpg?v=2" alt={t("ARPES band map of a WSe2 monolayer compared with DFT", "WSe2 단층의 ARPES 밴드 측정과 DFT 계산 비교")} loading="lazy">
+        <figcaption>{ko ? <>방위각이 무질서한 WSe₂ 단층에서 ARPES로 측정한 밴드(왼쪽)와 DFT 계산(오른쪽).</> : <>Measured ARPES bands of an azimuthally disordered WSe₂ monolayer (left) compared with DFT (right).</>}</figcaption>
       </figure>
       <div>
-        <div class="eyebrow">Seeing the bands</div>
-        <h2>Mapping electrons in energy and momentum</h2>
-        <p class="lead-gap">Angle-resolved photoelectron spectroscopy maps the electronic bands of a material in energy–momentum space, so we can compare them directly with theoretical (DFT) predictions. We showed that band dispersions can be determined even in azimuthally disordered 2D semiconductor monolayers, and that charge transfer at van der Waals interfaces can be tracked from the electronic structure (<a class="cite" href="https://doi.org/10.1038/s42005-019-0166-0" target="_blank" rel="noopener">Commun. Phys. 2019</a>).</p>
+        <div class="eyebrow">{t("Seeing the bands", "밴드 측정")}</div>
+        <h2>{ko ? <>에너지와 운동량 공간에서 전자를 그리다</> : <>Mapping electrons in energy and momentum</>}</h2>
+        <p class="lead-gap">{ko ? <>각도분해 광전자분광(ARPES)은 소재의 전자 밴드를 에너지–운동량 공간에 그려 주므로, 이론(DFT) 예측과 직접 비교할 수 있습니다. 우리는 방위각이 무질서한 2차원 반도체 단층에서도 밴드 분산을 결정할 수 있고, 반데르발스 계면의 전하 이동을 전자구조로 추적할 수 있음을 보였습니다(<a class="cite" href="https://doi.org/10.1038/s42005-019-0166-0" target="_blank" rel="noopener">Commun. Phys. 2019</a>).</> : <>Angle-resolved photoelectron spectroscopy maps the electronic bands of a material in energy–momentum space, so we can compare them directly with theoretical (DFT) predictions. We showed that band dispersions can be determined even in azimuthally disordered 2D semiconductor monolayers, and that charge transfer at van der Waals interfaces can be tracked from the electronic structure (<a class="cite" href="https://doi.org/10.1038/s42005-019-0166-0" target="_blank" rel="noopener">Commun. Phys. 2019</a>).</>}</p>
       </div>
     </div>
   </section>
 
   <section id="topics">
     <div class="wrap">
-      <div class="eyebrow">Research topics</div>
-      <h2>Three directions we are pursuing</h2>
+      <div class="eyebrow">{t("Research topics", "연구 주제")}</div>
+      <h2>{ko ? <>우리가 추구하는 세 가지 방향</> : <>Three directions we are pursuing</>}</h2>
       <div class="grid3 cards">
         <article class="card">
           <div class="thumb"><img src="/img/research/topic1.jpg" alt="" loading="lazy"></div>
           <div class="body">
-            <div class="ttl"><span class="num" style="background:var(--violet)">1</span><h3>Ultra-high-resolution ARPES and IPES</h3></div>
-            <p>We map the <em>occupied</em> bands with ARPES and develop a low-energy angle-resolved IPES (LEARIPS) for the <em>unoccupied</em> states — the full band structure around the Fermi level.</p>
-            <span class="tag">NRF–JSPS Korea–Japan joint project</span>
+            <div class="ttl"><span class="num" style="background:var(--violet)">1</span><h3>{ko ? <>초고분해능 ARPES와 IPES</> : <>Ultra-high-resolution ARPES and IPES</>}</h3></div>
+            <p>{ko ? <>ARPES로 <em>채워진</em> 밴드를 측정하고, <em>비어 있는</em> 상태를 위한 저에너지 각도분해 역광전자분광(LEARIPS)을 개발해 페르미 준위 주변의 전체 밴드 구조를 얻습니다.</> : <>We map the <em>occupied</em> bands with ARPES and develop a low-energy angle-resolved IPES (LEARIPS) for the <em>unoccupied</em> states — the full band structure around the Fermi level.</>}</p>
           </div>
         </article>
         <article class="card">
           <div class="thumb"><img src="/img/research/topic2.jpg" alt="" loading="lazy"></div>
           <div class="body">
-            <div class="ttl"><span class="num" style="background:var(--cyan)">2</span><h3>AI-designed high-performance semiconductors</h3></div>
-            <p>We combine machine learning with electronic-structure analysis to develop high-mobility semiconductors for thin-film transistors (TFTs), including M3D integration.</p>
-            <span class="tag" style="background:#e6f7fb;color:#0e86a3">NRF Semiconductor HUB</span>
+            <div class="ttl"><span class="num" style="background:var(--cyan)">2</span><h3>{ko ? <>AI로 설계한 고성능 반도체</> : <>AI-designed high-performance semiconductors</>}</h3></div>
+            <p>{ko ? <>기계학습과 전자구조 분석을 결합해 M3D 집적을 포함한 박막 트랜지스터(TFT)용 고이동도 반도체를 개발합니다.</> : <>We combine machine learning with electronic-structure analysis to develop high-mobility semiconductors for thin-film transistors (TFTs), including M3D integration.</>}</p>
           </div>
         </article>
         <article class="card">
           <div class="thumb"><img src="/img/research/topic3.jpg?v=2" alt="" loading="lazy"></div>
           <div class="body">
-            <div class="ttl"><span class="num" style="background:var(--green)">3</span><h3>Quasi-2D optoelectronic materials</h3></div>
-            <p>We discover new quasi-2D materials — 2D perovskites and metal–organic chalcogenides — for light-emitting, chromic and photodetecting devices.</p>
-            <span class="tag" style="background:#e6f6ef;color:#16805c">Quasi-2D materials</span>
+            <div class="ttl"><span class="num" style="background:var(--green)">3</span><h3>{ko ? <>준2차원 광전소재</> : <>Quasi-2D optoelectronic materials</>}</h3></div>
+            <p>{ko ? <>발광, 변색, 광검출 소자를 위한 새로운 준2차원 소재(2D 페로브스카이트, 금속–유기 칼코겐화합물)를 발굴합니다.</> : <>We discover new quasi-2D materials — 2D perovskites and metal–organic chalcogenides — for light-emitting, chromic and photodetecting devices.</>}</p>
           </div>
         </article>
       </div>
@@ -110,13 +110,13 @@ const tools = [
     <div class="wrap">
       <div class="split top">
         <div>
-          <div class="eyebrow">Quasi-2D materials</div>
-          <h2>Layered materials with a tunable electronic structure</h2>
-          <p class="lead-gap">Quasi-2D materials stack inorganic layers with organic or chemical spacers. This lets us tune their electronic structure through composition, spacer chemistry and interfaces.</p>
+          <div class="eyebrow">{t("Quasi-2D materials", "준2차원 소재")}</div>
+          <h2>{ko ? <>전자구조를 조절할 수 있는 층상 소재</> : <>Layered materials with a tunable electronic structure</>}</h2>
+          <p class="lead-gap">{ko ? <>준2차원 소재는 무기층이 유기 또는 화학적 스페이서와 함께 쌓인 구조입니다. 그래서 조성, 스페이서의 화학, 계면으로 전자구조를 조절할 수 있습니다.</> : <>Quasi-2D materials stack inorganic layers with organic or chemical spacers. This lets us tune their electronic structure through composition, spacer chemistry and interfaces.</>}</p>
         </div>
         <div class="families">
-          <div class="fam"><i class="dot" style="background:var(--violet)"></i><div><strong>Quasi-2D perovskites</strong><span>organic spacers turn 3D perovskites into layered 2D structures</span></div></div>
-          <div class="fam"><i class="dot" style="background:var(--amber)"></i><div><strong>Metal–organic chalcogenides (MOCs)</strong><span>hybrid semiconductors of inorganic metal–chalcogen layers bonded to organic ligands</span></div></div>
+          <div class="fam"><i class="dot" style="background:var(--violet)"></i><div><strong>{ko ? <>준2차원 페로브스카이트</> : <>Quasi-2D perovskites</>}</strong><span>{ko ? <>유기 스페이서가 3D 페로브스카이트를 층상 2D 구조로 바꾼 소재</> : <>organic spacers turn 3D perovskites into layered 2D structures</>}</span></div></div>
+          <div class="fam"><i class="dot" style="background:var(--amber)"></i><div><strong>{ko ? <>금속–유기 칼코겐화합물(MOC)</> : <>Metal–organic chalcogenides (MOCs)</>}</strong><span>{ko ? <>금속–칼코겐 무기층에 유기 리간드가 결합한 하이브리드 반도체</> : <>hybrid semiconductors of inorganic metal–chalcogen layers bonded to organic ligands</>}</span></div></div>
         </div>
       </div>
       {highlights.length > 0 && (
@@ -124,7 +124,7 @@ const tools = [
           {highlights.map((h) => (
             <figure>
               {h.video ? (
-                <button class="ph" type="button" data-yt={ytId(h.href)} aria-label={`Play video: ${h.title}`}>
+                <button class="ph" type="button" data-yt={ytId(h.href)} aria-label={`${t("Play video", "영상 재생")}: ${h.title}`}>
                   <img src={`/img/research/${h.img}.jpg`} alt="" loading="lazy">
                   <span class="badge"><i>▶</i>{h.badge}</span>
                 </button>
@@ -136,7 +136,7 @@ const tools = [
               )}
               <figcaption>
                 <div><b>{h.title}</b>{h.text} <small>{h.who}</small></div>
-                <a class="out" href={h.href} target="_blank" rel="noopener">{h.video ? "YouTube" : "Paper"} ↗</a>
+                <a class="out" href={h.href} target="_blank" rel="noopener">{h.video ? "YouTube" : t("Paper", "논문")} ↗</a>
               </figcaption>
             </figure>
           ))}
@@ -148,27 +148,27 @@ const tools = [
   <section id="ai" class="dark">
     <div class="wrap split">
       <div>
-        <div class="eyebrow">AI-driven materials discovery</div>
-        <h2>Exploring the N-dimensional materials space</h2>
-        <p class="lead-gap">A material's properties depend on many variables at once: composition, molecular structure, processing and phase. We explore this space experimentally and use machine learning to narrow it down — reaching target properties efficiently and <strong>proposing physical models</strong> behind them. Starting from fast-switching chromic materials, we extend this approach to light-emitting materials.</p>
+        <div class="eyebrow">{t("AI-driven materials discovery", "AI 기반 소재 탐색")}</div>
+        <h2>{ko ? <>N차원 소재 공간의 탐색</> : <>Exploring the N-dimensional materials space</>}</h2>
+        <p class="lead-gap">{ko ? <>소재의 성질은 조성, 분자 구조, 공정, 상(phase) 등 여러 변수에 동시에 좌우됩니다. 실험과 기계학습으로 이 공간을 좁혀 가며 목표 성질에 효율적으로 도달하고, 그 바탕이 되는 <strong>물리 모델을 제안</strong>합니다. 빠르게 전환되는 변색 소재에서 시작해 이 접근을 발광 소재로 확장하고 있습니다.</> : <>A material's properties depend on many variables at once: composition, molecular structure, processing and phase. We explore this space experimentally and use machine learning to narrow it down — reaching target properties efficiently and <strong>proposing physical models</strong> behind them. Starting from fast-switching chromic materials, we extend this approach to light-emitting materials.</>}</p>
         <div class="loop">
           <div class="steps">
-            <div class="step" style="--c:var(--violet)"><i>1</i><b>Design</b><span>composition &amp; molecules</span></div>
-            <div class="step" style="--c:var(--pink)"><i>2</i><b>Synthesize</b><span>robot-assisted</span></div>
-            <div class="step" style="--c:var(--cyan)"><i>3</i><b>Measure</b><span>PL · UPS · XRD</span></div>
-            <div class="step" style="--c:var(--green)"><i>4</i><b>Learn</b><span>ML picks the next sample</span></div>
+            <div class="step" style="--c:var(--violet)"><i>1</i><b>{t("Design", "설계")}</b><span>{ko ? <>조성과 분자</> : <>composition &amp; molecules</>}</span></div>
+            <div class="step" style="--c:var(--pink)"><i>2</i><b>{t("Synthesize", "합성")}</b><span>{ko ? <>로봇 활용</> : <>robot-assisted</>}</span></div>
+            <div class="step" style="--c:var(--cyan)"><i>3</i><b>{t("Measure", "측정")}</b><span>PL · UPS · XRD</span></div>
+            <div class="step" style="--c:var(--green)"><i>4</i><b>{t("Learn", "학습")}</b><span>{ko ? <>다음 시료를 기계학습이 선택</> : <>ML picks the next sample</>}</span></div>
           </div>
-          <div class="back" aria-hidden="true"><span>repeat until the target is reached</span></div>
+          <div class="back" aria-hidden="true"><span>{ko ? <>목표에 도달할 때까지 반복</> : <>repeat until the target is reached</>}</span></div>
         </div>
       </div>
-      <figure class="figure"><img src="/img/research/nspace.jpg" alt="N-dimensional materials space" loading="lazy"></figure>
+      <figure class="figure"><img src="/img/research/nspace.jpg" alt={t("N-dimensional materials space", "N차원 소재 공간")} loading="lazy"></figure>
     </div>
   </section>
 
   <section id="toolbox">
     <div class="wrap">
-      <div class="eyebrow">From synthesis to devices</div>
-      <h2>Our toolbox</h2>
+      <div class="eyebrow">{t("From synthesis to devices", "합성에서 소자까지")}</div>
+      <h2>{ko ? <>실험 장비와 방법</> : <>Our toolbox</>}</h2>
       <div class="tools">
         {tools.map(([c, b, s], i) => (
           <figure class="tool" style={`--c:${c}`}>
@@ -179,32 +179,32 @@ const tools = [
 
       <div class="sync" id="beamtime">
         <div class="sync-head">
-          <div class="eyebrow">Beyond the lab</div>
-          <h3>Synchrotron beamtime</h3>
-          <p>Our in-house spectroscopy extends to synchrotron facilities in Korea, the US and Germany, adding X-ray scattering and soft X-ray absorption to the picture of each material.</p>
+          <div class="eyebrow">{t("Beyond the lab", "연구실 밖에서")}</div>
+          <h3>{ko ? <>방사광가속기 실험</> : <>Synchrotron beamtime</>}</h3>
+          <p>{ko ? <>연구실의 분광 측정을 한국, 미국, 독일의 방사광가속기로 확장해, 각 소재의 이해에 X선 산란과 연X선 흡수를 더합니다.</> : <>Our in-house spectroscopy extends to synchrotron facilities in Korea, the US and Germany, adding X-ray scattering and soft X-ray absorption to the picture of each material.</>}</p>
         </div>
         <div class="facs">
           <article class="fac" style="--c:var(--violet)">
-            <div class="ph"><img src="/img/research/facilities/pal.jpg" alt="Beamline end station at the Pohang Accelerator Laboratory" loading="lazy"></div>
-            <div class="tx"><span class="where">Pohang, Korea</span>
+            <div class="ph"><img src="/img/research/facilities/pal.jpg" alt={t("Beamline end station at the Pohang Accelerator Laboratory", "포항가속기연구소 빔라인 실험 장치")} loading="lazy"></div>
+            <div class="tx"><span class="where">{ko ? <>포항</> : <>Pohang, Korea</>}</span>
             <b>PAL</b>
-            <small>Pohang Accelerator Laboratory</small>
+            <small>{ko ? <>포항가속기연구소</> : <>Pohang Accelerator Laboratory</>}</small>
             <div class="bl"><span>1D</span><span>3C</span><span>10D</span></div>
             </div>
           </article>
           <article class="fac" style="--c:var(--cyan)">
-            <div class="ph"><img src="/img/research/facilities/slac.jpg" alt="APSL student at an SSRL end station, SLAC" loading="lazy"></div>
-            <div class="tx"><span class="where">Menlo Park, USA</span>
+            <div class="ph"><img src="/img/research/facilities/slac.jpg" alt={t("APSL student at an SSRL end station, SLAC", "SLAC SSRL 빔라인에서 실험하는 APSL 학생")} loading="lazy"></div>
+            <div class="tx"><span class="where">{ko ? <>미국 멘로파크</> : <>Menlo Park, USA</>}</span>
             <b>SLAC · SSRL</b>
-            <small>Stanford Synchrotron Radiation Lightsource</small>
+            <small>{ko ? <>스탠퍼드 방사광가속기</> : <>Stanford Synchrotron Radiation Lightsource</>}</small>
             <div class="bl"><span>BL 8-2</span><span>BL 13-2</span></div>
             </div>
           </article>
           <article class="fac" style="--c:var(--pink)">
-            <div class="ph"><img style="object-position:78% 50%" src="/img/research/facilities/bessy.jpg" alt="APSL students at a BESSY II end station" loading="lazy"></div>
-            <div class="tx"><span class="where">Berlin, Germany</span>
+            <div class="ph"><img style="object-position:78% 50%" src="/img/research/facilities/bessy.jpg" alt={t("APSL students at a BESSY II end station", "BESSY II 빔라인에서 실험하는 APSL 학생들")} loading="lazy"></div>
+            <div class="tx"><span class="where">{ko ? <>독일 베를린</> : <>Berlin, Germany</>}</span>
             <b>BESSY II</b>
-            <small>Helmholtz-Zentrum Berlin</small>
+            <small>{ko ? <>헬름홀츠 베를린 연구소</> : <>Helmholtz-Zentrum Berlin</>}</small>
             <div class="bl"><span>ENERGIZE</span><span>PM4</span></div>
             </div>
           </article>
@@ -215,25 +215,18 @@ const tools = [
 
   <section id="devices" class="alt">
     <div class="wrap">
-      <div class="split dev-head">
-        <div>
-          <div class="eyebrow">From materials to devices</div>
-          <h2>Linking electronic structure to device behavior</h2>
-          <p class="lead-gap">We connect electronic structure to device behavior in OLEDs, QLEDs, photodiodes and flexible devices.</p>
-        </div>
-        <div class="pubs">
-          <a href="https://doi.org/10.1016/j.apsusc.2022.155753" target="_blank" rel="noopener"><span class="j">Appl. Surf. Sci.</span><span>Degradation-induced level mismatch in blue PhOLEDs</span><span class="y">2023</span></a>
-          <a href="https://doi.org/10.1063/5.0157930" target="_blank" rel="noopener"><span class="j">Appl. Phys. Rev.</span><span>Photostability of 2D Ruddlesden–Popper perovskites</span><span class="y">2023</span></a>
-          <a href="https://doi.org/10.1021/acsami.5c15192" target="_blank" rel="noopener"><span class="j">ACS AMI</span><span>Solvent-free route to mithrene films (cover)</span><span class="y">2025</span></a>
-        </div>
+      <div class="dev-head">
+          <div class="eyebrow">{t("From materials to devices", "소재에서 소자로")}</div>
+          <h2>{ko ? <>전자구조와 소자 동작의 연결</> : <>Linking electronic structure to device behavior</>}</h2>
+          <p class="lead-gap">{ko ? <>OLED, QLED, 포토다이오드, 유연 소자에서 전자구조를 소자 동작과 연결합니다.</> : <>We connect electronic structure to device behavior in OLEDs, QLEDs, photodiodes and flexible devices.</>}</p>
       </div>
       <div class="dev-media">
         <figure class="figure">
-          <img src="/img/research/oled.jpg?v=2" alt="OLED device stack and J-V-L curves" loading="lazy">
-          <figcaption>Blue phosphorescent OLED: device stack and current density / luminance.</figcaption>
+          <img src="/img/research/oled.jpg?v=2" alt={t("OLED device stack and J-V-L curves", "OLED 소자 구조와 J-V-L 곡선")} loading="lazy">
+          <figcaption>{ko ? <>청색 인광 OLED의 소자 구조와 전류밀도·휘도.</> : <>Blue phosphorescent OLED: device stack and current density / luminance.</>}</figcaption>
         </figure>
         <div class="vidbox">
-          <button class="vid" type="button" data-yt="8_xTi1boNEU" aria-label="Play video: Our LED device turning on"><img src="/img/research/V1.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>Our LED device turning on</span></button>
+          <button class="vid" type="button" data-yt="8_xTi1boNEU" aria-label={t("Play video: Our LED device turning on", "영상 재생: 연구실에서 만든 LED 소자")}><img src="/img/research/V1.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>{t("Our LED device turning on", "실험실 측정 영상")}</span></button>
           <a class="out" href="https://youtu.be/8_xTi1boNEU" target="_blank" rel="noopener">YouTube ↗</a>
         </div>
       </div>
@@ -262,29 +255,32 @@ const tools = [
 </script>
 
 <style>
+  @media (min-width:901px){ :global(html[lang=ko]) .split p{text-align:justify;text-wrap:wrap} }
   .sigma{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;color:var(--ink);box-shadow:0 30px 60px -36px color-mix(in srgb,var(--violet) 45%,transparent)}
   .sigma .eq{font:500 54px/1 Newsreader,serif;text-align:center;margin:10px 0 28px}
   .sigma .eq b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
   .sigma .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .sigma .box{background:#faf6ec;border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
+  .sigma .box{background:#faf6ec;border-radius:14px;padding:16px;font-size:max(14px*var(--t),var(--tmin));color:var(--muted)}
   .sigma .box + .box{background:#eef3fa}
-  .sigma .box strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-  .sigma .foot{margin-top:18px;font-size:13px;color:var(--violet);text-align:center;letter-spacing:.04em}
+  .sigma .box strong{display:block;color:var(--ink);font-size:max(15px*var(--t),var(--tmin));margin-bottom:4px}
+  .sigma .foot{margin-top:18px;font-size:max(13px*var(--t),var(--tmin));color:var(--violet);text-align:center;letter-spacing:.04em}
 
   .cards{margin-top:44px}
   .card .thumb{aspect-ratio:840/362;border-bottom:1px solid var(--line);background:#fff}
   .card .thumb img{width:100%;height:100%;object-fit:contain;padding:10px 14px 4px}
   .card h3{font-size:19.5px}
-  .card .body p{font-size:15px;flex:1;margin-top:12px}
+  .card .body p{font-size:max(15px*var(--t),var(--tmin));flex:1;margin-top:12px}
   .num{font:600 13px Inter,sans-serif;color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
   .card .ttl{display:flex;gap:12px;align-items:flex-start;min-height:52px}
   .card .ttl h3{margin:0}
+  :global(html[lang=ko]) .card .ttl{min-height:0;margin-bottom:12px}
+  :global(html[lang=ko]) .fac .where{font-size:max(12px*var(--t),var(--tmin));letter-spacing:.08em}
 
   .families{display:grid;gap:12px;margin-top:22px}
   .fam{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .fam .dot{width:10px;height:10px;border-radius:50%;margin-top:9px;flex:none}
-  .fam strong{display:block;font-size:15px}
-  .fam span{font-size:14px;color:var(--muted)}
+  .fam strong{display:block;font-size:max(15px*var(--t),var(--tmin))}
+  .fam span{font-size:max(14px*var(--t),var(--tmin));color:var(--muted)}
   .hl{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;margin-top:52px}
   .hl figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:100%;display:flex;flex-direction:column}
   .hl .ph{position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:#000;cursor:pointer;font:inherit}
@@ -292,15 +288,15 @@ const tools = [
   .hl .ph:hover img{transform:scale(1.03)}
   .playing{cursor:auto}
   .playing :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0}
-  .out{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--cyan);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
+  .out{align-self:flex-start;font-size:max(12.5px*var(--t),var(--tmin));font-weight:600;color:var(--cyan);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
   .out:hover{border-color:var(--violet);color:var(--violet)}
-  .badge{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(15,27,45,.78);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:500;padding:5px 12px 5px 5px;border-radius:999px}
+  .badge{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:rgba(15,27,45,.78);backdrop-filter:blur(6px);color:#fff;font-size:max(12px*var(--t),var(--tmin));font-weight:500;padding:5px 12px 5px 5px;border-radius:999px}
   .badge i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:9px}
   .badge.doi{padding:5px 12px}
   .hl img{aspect-ratio:1/1;object-fit:cover;width:100%}
-  .hl figcaption{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-  .hl figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
-  .hl figcaption small{color:var(--muted)}
+  .hl figcaption{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 16px 16px;font-size:max(13.5px*var(--t),var(--tmin));color:var(--ink-2);line-height:1.5}
+  .hl figcaption b{display:block;color:var(--ink);font-size:max(14px*var(--t),var(--tmin));margin-bottom:3px}
+  .hl figcaption small{font-size:max(12px*var(--t),var(--tmin));color:var(--muted)}
 
   .dark{background:linear-gradient(180deg,#faf6ec,#fff 70%)}
   .loop{margin-top:30px}
@@ -308,12 +304,12 @@ const tools = [
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 13px;position:relative;box-shadow:0 10px 24px -18px rgba(15,27,45,.35)}
   .step::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
   .step i{font-style:normal;font:600 11px/1 Inter,sans-serif;color:#fff;background:var(--c);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
-  .step b{display:block;color:var(--ink);font-size:14.5px}
-  .step span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .step b{display:block;color:var(--ink);font-size:max(14.5px*var(--t),var(--tmin))}
+  .step span{display:block;font-size:max(12.5px*var(--t),var(--tmin));color:var(--muted);line-height:1.45;margin-top:2px}
   .step:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;transform:translateY(-50%);background:var(--violet);clip-path:polygon(0 0,100% 50%,0 100%)}
   .back{position:relative;margin:0 12.5%;height:30px;border:2px solid var(--violet);border-top:0;border-radius:0 0 16px 16px;opacity:.75}
   .back::before{content:"";position:absolute;left:-8px;top:-4px;width:14px;height:12px;background:var(--violet);clip-path:polygon(50% 0,100% 100%,0 100%)}
-  .back span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:linear-gradient(180deg,#fcfaf5,#fff);padding:0 10px;font-size:12px;color:var(--violet);font-weight:600;white-space:nowrap}
+  .back span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:linear-gradient(180deg,#fcfaf5,#fff);padding:0 10px;font-size:max(12px*var(--t),var(--tmin));color:var(--violet);font-weight:600;white-space:nowrap}
 
   .tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:16px;margin-top:40px}
   .tools > .tool{flex:0 0 calc((100% - 64px) / 5)}
@@ -325,7 +321,7 @@ const tools = [
   .sync{scroll-margin-top:150px;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
   .sync-head{max-width:760px;margin-bottom:30px}
   .sync-head h3{font-size:28px;margin:6px 0 10px}
-  .sync-head p{font-size:15px;color:var(--muted);margin:0}
+  .sync-head p{font-size:max(15px*var(--t),var(--tmin));color:var(--muted);margin:0}
   .facs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .fac{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .fac .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:#eee}
@@ -333,27 +329,25 @@ const tools = [
   .fac .cr{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .fac .tx{padding:18px 20px 20px}
   .fac::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c);z-index:1}
-  .fac .where{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
-  .fac b{display:block;font:600 24px Newsreader,serif;color:var(--ink);margin:10px 0 4px}
-  .fac small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+  .fac .where{display:block;font-size:max(11px*var(--t),var(--tmin));font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+  .fac b{display:block;font:600 24px var(--head);color:var(--ink);margin:10px 0 4px}
+  .fac small{display:block;font-size:max(13px*var(--t),var(--tmin));color:var(--muted);line-height:1.45}
   .fac .bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .fac .bl span{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:999px;padding:3px 11px;white-space:nowrap}
-  .fac p{font-size:14px;color:var(--ink-2);margin:14px 0 0;line-height:1.55}
+  .fac .bl span{font-size:max(12px*var(--t),var(--tmin));font-weight:600;letter-spacing:.02em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:999px;padding:3px 11px;white-space:nowrap}
+  .fac p{font-size:max(14px*var(--t),var(--tmin));color:var(--ink-2);margin:14px 0 0;line-height:1.55}
 
   .cite{color:var(--violet);text-decoration:none;font-weight:500}
   .cite:hover{text-decoration:underline}
-  .dev-head{align-items:end}
-  .dev-head .pubs{margin-top:0}
   .dev-head p{margin-bottom:0}
-  .dev-media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;align-items:stretch}
+  .dev-media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;align-items:stretch}
   .dev-media .figure{display:flex;flex-direction:column;justify-content:center}
   .vidbox{display:flex;flex-direction:column;gap:12px}
   .vid{flex:1;width:100%;padding:0;border:0;cursor:pointer;font:inherit;text-align:left;position:relative;border-radius:var(--r);overflow:hidden;background:#000;display:block;min-height:280px}
   .vid img{position:absolute;inset:0}
   .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s,transform .4s}
   .vid:hover img{opacity:1;transform:scale(1.03)}
-  .vid .play{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-  .vid .play i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-style:normal;color:var(--ink);font-size:12px}
+  .vid .play{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;color:#fff;font-size:max(13px*var(--t),var(--tmin));font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .vid .play i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-style:normal;color:var(--ink);font-size:max(12px*var(--t),var(--tmin))}
 
   @media (max-width:900px){
     .hl{grid-template-columns:1fr 1fr}

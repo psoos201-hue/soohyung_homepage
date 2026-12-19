@@ -37,10 +37,10 @@ export const counts = (d: Year[]) => {
   };
 };
 
-export const yearsHtml = (d: Year[]) =>
-  `<button class="on" data-y="all">All</button>` + d.map((y) => `<button data-y="${esc(y.year)}">${esc(y.year)}</button>`).join("");
+export const yearsHtml = (d: Year[], ko = false) =>
+  `<button class="on" data-y="all">${ko ? "전체" : "All"}</button>` + d.map((y) => `<button data-y="${esc(y.year)}">${esc(y.year)}</button>`).join("");
 
-export const listHtml = (d: Year[]) => {
+export const listHtml = (d: Year[], ko = false) => {
   let n = counts(d).total + 1;
   const item = (a: Article) => {
     n -= 1;
@@ -50,7 +50,7 @@ export const listHtml = (d: Year[]) => {
       : `<span class="t">${esc(a.title)}</span>`;
     return `<li data-c="${c ? 1 : ""}" data-f="${f ? 1 : ""}" data-t="${esc(`${a.title} ${a.authors} ${a.journal}`.toLowerCase())}">` +
       `<span class="no">${n}</span><div>${title}<div class="au">${authorsHtml(a)}</div><div class="jr">${esc(a.journal)}` +
-      (f ? ` <span class="flag f">First author</span>` : "") + (c ? ` <span class="flag c">Corresponding</span>` : "") +
+      (f ? ` <span class="flag f">${ko ? "제1저자" : "First author"}</span>` : "") + (c ? ` <span class="flag c">${ko ? "교신저자" : "Corresponding"}</span>` : "") +
       `</div></div></li>`;
   };
   return d.map((y) => `<div class="year" data-year="${esc(y.year)}"><h2>${esc(y.year)}</h2><ol>${y.articles.map(item).join("")}</ol></div>`).join("");

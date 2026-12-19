@@ -1,29 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import { lang } from "../lib/i18n";
+
+const { ko, t, L } = lang(Astro.url);
 
 const topics = [
-  "Photoelectron and inverse photoelectron spectroscopy (UPS, XPS, IPES, ARPES) of semiconductors and their interfaces",
-  "Electronic structure of 2D and quasi-2D materials (2D perovskites, metal–organic chalcogenides) for optoelectronic devices",
-  "New light-emitting materials and devices based on multi-dimensional materials",
-  "AI-based spectrum interpretation and materials design for semiconductors and beyond",
+  t("Photoelectron and inverse photoelectron spectroscopy (UPS, XPS, IPES, ARPES) of semiconductors and their interfaces", "반도체 소재와 계면의 광전자분광·역광전자분광(UPS, XPS, IPES, ARPES)"),
+  t("Electronic structure of 2D and quasi-2D materials (2D perovskites, metal–organic chalcogenides) for optoelectronic devices", "광전소자용 2차원·준2차원 반도체(2D 페로브스카이트, 금속–유기 칼코겐화합물)의 전자구조"),
+  t("New light-emitting materials and devices based on multi-dimensional materials", "다차원 반도체 소재를 이용한 새로운 발광 소자"),
+  t("AI-based spectrum interpretation and materials design for semiconductors and beyond", "AI 기반 반도체 스펙트럼 해석과 신소재 설계"),
 ];
 const positions = [
-  ["Undergraduate internship", "Students interested in experimental condensed matter physics gain hands-on experience in sample preparation, photoelectron spectroscopy and data analysis.", "var(--cyan)"],
-  ["M.S. and Ph.D. programs", "Graduate students (M.S., Ph.D., integrated) lead their own projects with advanced spectroscopy, synchrotron experiments and international collaborations.", "var(--violet)"],
-  ["Postdoctoral researchers", "We welcome applicants with experience in photoelectron spectroscopy, 2D and quasi-2D materials, optoelectronic devices or machine learning for materials.", "var(--green)"],
+  [t("Undergraduate internship", "학부연구생"), t("Students interested in experimental condensed matter physics gain hands-on experience in sample preparation, photoelectron spectroscopy and data analysis.", "고체물리(반도체물리) 실험에 관심 있는 학생이 시료 제작, 광전자분광, 데이터 분석을 직접 경험합니다."), "var(--cyan)"],
+  [t("M.S. and Ph.D. programs", "석사·박사 과정"), t("Graduate students (M.S., Ph.D., integrated) lead their own projects with advanced spectroscopy, synchrotron experiments and international collaborations.", "대학원생(석사, 박사, 통합과정)은 첨단 분광, 방사광가속기 실험, 국제 공동연구로 자신의 연구 과제를 주도합니다."), "var(--violet)"],
+  [t("Postdoctoral researchers", "박사후연구원"), t("We welcome applicants with experience in photoelectron spectroscopy, 2D and quasi-2D materials, optoelectronic devices or machine learning for materials.", "광전자분광, 2차원·준2차원 소재, 광전소자 또는 소재 분야 기계학습 경험이 있는 지원자를 환영합니다."), "var(--green)"],
 ];
+// Korean page only. Answers state only what the lab or the university has published.
+const faq = [
+  ["물리학과에서는 반도체를 어떻게 연구하나요?", "반도체는 고체물리학의 대표적인 연구 대상입니다. 물리학과에서는 소자가 왜 그렇게 동작하는지를 물질 속 전자의 에너지와 움직임에서 밝힙니다. 우리 연구실은 전자의 에너지를 직접 측정해 소재와 소자의 성질을 설명하고, 새 반도체 소재를 설계합니다."],
+  ["광전자분광이 무엇인가요?", "물질에 자외선이나 X선을 쪼이면 전자가 튀어나옵니다. 이 전자의 에너지를 재면 물질 안에서 전자가 어떤 상태에 있었는지 알 수 있습니다. 반도체의 일함수, 밴드갭, 에너지 준위 정렬을 확인하는 기본 방법입니다."],
+  ["연구실에서 무엇을 배우나요?", "시료와 박막 제작, 광전자분광(XPS, UPS, IPES, ARPES) 측정, 스펙트럼 분석, 소자 측정, 기계학습을 이용한 데이터 분석을 배웁니다. 포항, 미국 스탠퍼드, 독일 베를린의 방사광가속기에서도 실험합니다."],
+  ["학·석사연계과정이란 무엇인가요?", "서울시립대 학부생이 학사와 석사를 이어서 하는 과정입니다. 두 학위를 합쳐 최단 5년에 마칠 수 있습니다. 지원 자격과 접수 기간은 일반대학원의 모집 공지를 확인해 주세요."],
+  ["연구실을 거친 분들은 어디로 갔나요?", "삼성전자, SK하이닉스, 한화와 전남대학교, 숙명여자대학교 등으로 갔습니다. 구성원 페이지의 동문 목록에서 볼 수 있습니다."],
+];
+const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "ko", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
 ---
-<Base title="Opportunity" active="opportunity">
-  <Hero eyebrow="Opportunity" small>
-    <h1>Join <em>APSL</em></h1>
-    <p class="lead">We are always looking for talented and motivated undergraduate students, graduate students and postdoctoral researchers who are passionate about semiconducting materials and their electronic structure.</p>
+<Base title={t("Opportunity", "모집")} active="opportunity" ld={ko ? faqLd : undefined} description={t("Open positions at APSL, University of Seoul: undergraduate internships, M.S. and Ph.D. programs and postdoctoral positions in semiconductor physics and photoelectron spectroscopy.", "서울시립대 물리학과 반도체 물리 연구실(APSL)에서 학부연구생, 대학원생(석사·박사·통합과정), 박사후연구원을 모집합니다. 지원 방법과 자주 묻는 질문을 안내합니다.")}>
+  <Hero eyebrow={t("Opportunity", "모집")} small>
+    <h1>{ko ? <><em>반도체 물리</em> 연구실 지원 안내</> : <>Join <em>APSL</em></>}</h1>
+    <p class="lead">{ko ? <>반도체 소재와 전자구조 연구에 관심 있는 학부연구생, 대학원생, 박사후연구원을 상시 모집합니다.</> : <>We are always looking for talented and motivated undergraduate students, graduate students and postdoctoral researchers who are passionate about semiconducting materials and their electronic structure.</>}</p>
   </Hero>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">Open positions</div>
-      <h2>Ways to work with us</h2>
+      <div class="eyebrow">{ko ? <>모집 안내</> : <>Open positions</>}</div>
+      <h2>{ko ? <>모집 대상</> : <>Ways to work with us</>}</h2>
       <div class="grid3 pos">
         {positions.map(([t, d, c]) => (
           <article class="card" style={`--c:${c}`}><div class="body"><h3>{t}</h3><p>{d}</p></div></article>
@@ -35,41 +47,58 @@ const positions = [
   <section class="alt">
     <div class="wrap split fill">
       <div>
-        <div class="eyebrow">Research topics</div>
-        <h2>What you would work on</h2>
-        <p class="lead-gap">The Advanced Photoelectron Spectroscopy Laboratory at the University of Seoul is a dynamic and creative research team. See the <a href="/research/">Research</a> page for details.</p>
+        <div class="eyebrow">{ko ? <>연구 주제</> : <>Research topics</>}</div>
+        <h2>{ko ? <>수행하게 될 연구</> : <>What you would work on</>}</h2>
+        <p class="lead-gap">{ko ? <>서울시립대학교 반도체 물리 연구실(APSL)은 반도체의 전자구조를 연구하는 활기차고 창의적인 연구팀입니다. 자세한 내용은 <a href="/ko/research/">연구</a> 페이지를 참고하세요.</> : <>The Advanced Photoelectron Spectroscopy Laboratory at the University of Seoul is a dynamic and creative research team. See the <a href="/research/">Research</a> page for details.</>}</p>
         <ul class="topics">{topics.map((t) => <li>{t}</li>)}</ul>
       </div>
       <div class="apply">
-        <div class="eyebrow">How to apply</div>
-        <h3>Send us your CV</h3>
-        <p>Please send your CV and a brief statement of your research interests to Prof. Dr. Soohyung Park.</p>
+        <div class="eyebrow">{ko ? <>연락처</> : <>How to apply</>}</div>
+        <h3>{ko ? <>지원 및 문의</> : <>Send us your CV</>}</h3>
+        <p>{ko ? <>지원과 문의는 이메일로 받습니다. 지원할 때는 간단한 이력서와 관심 있는 연구 분야를 함께 적으면 됩니다.</> : <>Please send your CV and a brief statement of your research interests to Prof. Dr. Soohyung Park.</>}</p>
         <a class="btn" href="mailto:soohyung.park@uos.ac.kr?subject=APSL%20application">soohyung.park@uos.ac.kr</a>
         <div class="req">
-          <b>Requirements</b>
+          <b>{ko ? <>지원 자격</> : <>Requirements</>}</b>
           <ul>
-            <li>Academic background in physics, electronic engineering, materials science or a related field</li>
-            <li>Proficiency in spoken and written English or Korean</li>
+            <li>{ko ? <>물리학, 전자공학, 재료공학 또는 관련 분야의 전공 배경</> : <>Academic background in physics, electronic engineering, materials science or a related field</>}</li>
+            <li>{ko ? <>영어 또는 한국어 말하기와 쓰기 능력</> : <>Proficiency in spoken and written English or Korean</>}</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
+
+  {ko && (
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">자주 묻는 질문</div>
+        <h2>지원하기 전에 궁금한 것들</h2>
+        <dl class="faq">
+          {faq.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
+  .faq{margin:36px 0 0;border-top:1px solid var(--line)}
+  .faq > div{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px 48px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .faq dt{font-weight:600;color:var(--ink);font-size:max(17px*var(--t),var(--tmin));line-height:1.55}
+  .faq dd{margin:0;color:var(--ink-2);font-size:max(15.5px*var(--t),var(--tmin))}
+  @media (max-width:900px){.faq > div{grid-template-columns:1fr}}
   .pos{margin-top:36px}
   .pos .card{border-top:4px solid var(--c)}
   .pos h3{margin-bottom:10px}
-  .pos p{font-size:15px;margin:0}
+  .pos p{font-size:max(15px*var(--t),var(--tmin));margin:0}
   .topics{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-  .topics li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 40px;position:relative;font-size:15px;color:var(--ink-2)}
+  .topics li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 40px;position:relative;font-size:max(15px*var(--t),var(--tmin));color:var(--ink-2)}
   .topics li::before{content:"";position:absolute;left:16px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
   .split a{color:var(--violet)}
   .apply{display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 30px 60px -36px color-mix(in srgb,var(--violet) 45%,transparent)}
     .apply h3{font-size:28px;margin-bottom:12px}
     .apply .btn{margin:6px 0 26px;color:#fff}
-  .req{border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--ink-2)}
+  .req{border-top:1px solid var(--line);padding-top:20px;font-size:max(14px*var(--t),var(--tmin));color:var(--ink-2)}
   .req b{color:var(--ink)}
   .req ul{margin:8px 0 0;padding-left:18px}
   .req li{margin-bottom:6px}

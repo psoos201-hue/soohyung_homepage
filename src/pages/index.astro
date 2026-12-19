@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import { lang } from "../lib/i18n";
+
+const { ko, t, L } = lang(Astro.url);
 
 const recent = [
   {
@@ -8,43 +11,44 @@ const recent = [
     title: "Exciton Binding Energy Modulation in 2D Perovskites: A Phenomenological Keldysh Framework",
     journal: "Advanced Functional Materials, e20461 (2025)",
     href: "https://doi.org/10.1002/adfm.202520461",
-    note: "Corresponding author",
-    text: "Varying the organic spacer while keeping the inorganic framework isolates dielectric screening in 2D perovskites. Low-energy inverse photoemission shows that longer spacers widen the quasiparticle gap and the exciton binding energy, explained by a Keldysh model.",
+    note: t("Corresponding author", "교신저자"),
+    text: t("Varying the organic spacer while keeping the inorganic framework isolates dielectric screening in 2D perovskites. Low-energy inverse photoemission shows that longer spacers widen the quasiparticle gap and the exciton binding energy, explained by a Keldysh model.", "2D 페로브스카이트는 유기층과 무기층이 번갈아 쌓인 준2차원 반도체입니다. 무기 골격은 유지하고 유기 스페이서만 바꾸어 유전 차폐 효과를 분리했습니다. 저에너지 역광전자분광은 스페이서가 길수록 준입자 밴드갭과 엑시톤 결합에너지가 커짐을 보여 주며, 이는 켈디시(Keldysh) 모델로 설명됩니다."),
   },
   {
     img: "/img/home/pub_mithrene.jpg?v=2",
     title: "Kinetics Control of Mithrene Formation in a High-Pressure Inert Environment: A Robust Solvent-Free Route to Superior-Quality Films",
     journal: "ACS Applied Materials & Interfaces (2025) · Cover",
     href: "https://doi.org/10.1021/acsami.5c15192",
-    note: "Corresponding author",
-    text: "A solvent-free synthesis under controlled pressure and temperature in inert gas yields mithrene (AgSePh) films with much better crystallinity and stronger excitonic emission, revealing a previously unreported excitonic feature (Xα).",
+    note: t("Corresponding author", "교신저자"),
+    text: t("A solvent-free synthesis under controlled pressure and temperature in inert gas yields mithrene (AgSePh) films with much better crystallinity and stronger excitonic emission, revealing a previously unreported excitonic feature (Xα).", "미스린(mithrene, AgSePh)은 금속과 유기물이 층을 이루어 빛을 내는 2차원 광전소재입니다. 비활성 기체에서 압력과 온도를 제어한 무용매 합성으로 결정성이 훨씬 좋고 엑시톤 발광이 더 강한 박막을 얻었으며, 이전에 보고되지 않은 엑시톤 특성(Xα)을 밝혔습니다."),
   },
 ];
 
 const areas = [
-  ["var(--violet)", "Electronic structure", "Binding energy, work function, ionization energy, electron affinity and bandgap measured with XPS, UPS and IPES."],
-  ["var(--cyan)", "Interfaces & devices", "Energy-level alignment, charge transport, defects and degradation in solar cells, LEDs and photodetectors."],
-  ["var(--green)", "Data-driven design", "Machine learning on spectra and in-situ datasets to interpret electronic structure and propose new materials."],
+  ["var(--violet)", t("Electronic structure", "전자구조"), t("Binding energy, work function, ionization energy, electron affinity and bandgap measured with XPS, UPS and IPES.", "XPS, UPS, IPES로 측정하는 결합에너지, 일함수, 이온화에너지, 전자친화도, 밴드갭.")],
+  ["var(--cyan)", t("Interfaces & devices", "계면과 소자"), t("Energy-level alignment, charge transport, defects and degradation in solar cells, LEDs and photodetectors.", "태양전지, LED, 광검출기의 에너지 준위 정렬, 전하 수송, 결함과 열화.")],
+  ["var(--green)", t("Data-driven design", "데이터 기반 설계"), t("Machine learning on spectra and in-situ datasets to interpret electronic structure and propose new materials.", "스펙트럼과 실시간(in-situ) 데이터에 기계학습을 적용해 전자구조를 해석하고 새로운 소재를 제안.")],
 ];
 ---
-<Base title="Home" active="home">
-  <Hero eyebrow="Department of Physics · University of Seoul">
-    <h1><em>A</em>dvanced <em>P</em>hotoelectron <em>S</em>pectroscopy <em>L</em>aboratory</h1>
-    <p class="lead">for Semiconducting Materials and Electronic Structure — we measure where electrons live in next-generation semiconductors, and use it to design better materials and devices.</p>
+<Base title={t("Home", "홈")} active="home" description={t("APSL, the Advanced Photoelectron Spectroscopy Laboratory of Prof. Soohyung Park at the Department of Physics, University of Seoul, studies the electronic structure of semiconductors.", "서울시립대학교 물리학과 박수형 교수의 반도체 물리 연구실(APSL)입니다. 광전자분광으로 2차원 반도체, 페로브스카이트 등 반도체의 전자구조를 연구합니다.")}>
+  <Hero eyebrow={t("Department of Physics · University of Seoul", "서울시립대학교 물리학과")}>
+    <h1>{ko ? <><em>반도체 물리</em> 연구실</> : <><em>A</em>dvanced <em>P</em>hotoelectron <em>S</em>pectroscopy <em>L</em>aboratory</>}</h1>
+    {ko && <p class="en" lang="en">Advanced Photoelectron Spectroscopy Laboratory (APSL)</p>}
+    <p class="lead">{ko ? <>서울시립대학교 물리학과 박수형 교수 연구실은 광전자분광으로 반도체의 전자구조를 측정하고 이해함으로써, 더 나은 전자소재와 소자를 설계합니다.</> : <>for Semiconducting Materials and Electronic Structure — we measure where electrons live in semiconductors, and use it to design better materials and devices.</>}</p>
     <div class="pills">
-      <a class="pill" href="/research/">Research →</a>
-      <a class="pill" href="/publications/">Publications →</a>
-      <a class="pill" href="/opportunity/">Join us →</a>
+      <a class="pill" href={L("/research/")}>{t("Research", "연구")} →</a>
+      <a class="pill" href={L("/publications/")}>{t("Publications", "논문")} →</a>
+      <a class="pill" href={L("/opportunity/")}>{t("Join us", "함께하기")} →</a>
     </div>
   </Hero>
 
   <section>
     <div class="wrap split fill">
-      <div>
-        <div class="eyebrow">About APSL</div>
-        <h2>Electronic structure of next-generation semiconductors</h2>
-        <p class="lead-gap">APSL uses photoelectron spectroscopy (XPS, UPS) and inverse photoemission spectroscopy (IPES) as its core techniques to determine the electronic structure of next-generation nanomaterials. We study how to understand and control the electronic properties of 2D semiconductors, perovskites, organic and molecular semiconductors, and their heterojunctions.</p>
-        <p>Our goal is a clear physical picture of the energy-level alignment, charge transport, defects and degradation that set the performance of solar cells, light-emitting diodes and photodetectors. We now combine these measurements with machine learning — automating spectrum interpretation, learning from large in-situ datasets and proposing optimal material combinations for efficient devices.</p>
+      <div class="about">
+        <div class="eyebrow">{ko ? <>APSL 소개</> : <>About APSL</>}</div>
+        <h2>{ko ? <>반도체의 전자구조</> : <>Electronic structure of semiconductors</>}</h2>
+        <p class="lead-gap">{ko ? <>반도체 물리 연구실 APSL은 광전자분광(XPS, UPS)과 역광전자분광(IPES)을 핵심 기술로 삼아 나노소재의 전자구조를 규명합니다. 2차원 반도체, 페로브스카이트, 유기·분자 반도체와 이들의 이종접합이 갖는 전자적 성질을 이해하고 제어하는 방법을 연구합니다.</> : <>APSL uses photoelectron spectroscopy (XPS, UPS) and inverse photoemission spectroscopy (IPES) as its core techniques to determine the electronic structure of nanomaterials. We study how to understand and control the electronic properties of 2D semiconductors, perovskites, organic and molecular semiconductors, and their heterojunctions.</>}</p>
+        <p>{ko ? <>우리의 목표는 태양전지, 발광다이오드, 광검출기의 성능을 결정하는 에너지 준위 정렬, 전하 수송, 결함, 열화를 물리적으로 명확히 이해하는 것입니다. 지금은 이러한 측정에 기계학습을 결합해 스펙트럼 해석을 자동화하고, 대규모 실시간(in-situ) 데이터를 학습하며, 고효율 소자를 위한 최적의 소재 조합을 제안하고 있습니다.</> : <>Our goal is a clear physical picture of the energy-level alignment, charge transport, defects and degradation that set the performance of solar cells, light-emitting diodes and photodetectors. We now combine these measurements with machine learning — automating spectrum interpretation, learning from large in-situ datasets and proposing optimal material combinations for efficient devices.</>}</p>
       </div>
       <div class="areas">
         {areas.map(([c, t, d]) => (
@@ -56,15 +60,15 @@ const areas = [
 
   <section class="tight">
     <div class="wrap banners">
-      <figure class="banner" style="--c:var(--violet)"><img src="/img/home/banner1.jpg?v=2" alt="Research overview: from materials to spectroscopy and devices" loading="lazy"><figcaption><b>Probing electronic structure</b><span>X-ray &amp; UV photoemission on 2D and hybrid materials</span></figcaption></figure>
-      <figure class="banner" style="--c:var(--cyan)"><img src="/img/home/banner2.jpg?v=2" alt="Machine-learning-based spectrum interpretation and materials design" loading="lazy"><figcaption><b>Device applications</b><span>From spectra to optimized materials and devices with machine learning</span></figcaption></figure>
+      <figure class="banner" style="--c:var(--violet)"><img src="/img/home/banner1.jpg?v=2" alt={t("Research overview: from materials to spectroscopy and devices", "연구 개요: 소재에서 분광 측정, 소자까지")} loading="lazy"><figcaption><b>{ko ? <>전자구조 측정</> : <>Probing electronic structure</>}</b><span>{ko ? <>2차원·하이브리드 소재의 X선·자외선 광전자분광</> : <>X-ray &amp; UV photoemission on 2D and hybrid materials</>}</span></figcaption></figure>
+      <figure class="banner" style="--c:var(--cyan)"><img src="/img/home/banner2.jpg?v=2" alt={t("Machine-learning-based spectrum interpretation and materials design", "기계학습을 이용한 스펙트럼 해석과 소재 설계")} loading="lazy"><figcaption><b>{ko ? <>소자 응용</> : <>Device applications</>}</b><span>{ko ? <>기계학습으로, 스펙트럼에서 최적화된 소재와 소자까지</> : <>From spectra to optimized materials and devices with machine learning</>}</span></figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">Recently published</div>
-      <h2>Latest from the lab</h2>
+      <div class="eyebrow">{ko ? <>논문</> : <>Recently published</>}</div>
+      <h2>{ko ? <>최근 연구 논문</> : <>Latest from the lab</>}</h2>
       <div class="recent">
         {recent.map((r) => (
           <article class="card">
@@ -78,26 +82,28 @@ const areas = [
           </article>
         ))}
       </div>
-      <p style="margin-top:28px"><a class="btn ghost" href="/publications/">All publications →</a></p>
+      <p style="margin-top:28px"><a class="btn ghost" href={L("/publications/")}>{t("All publications", "전체 논문 보기")} →</a></p>
     </div>
   </section>
 </Base>
 
 <style>
+  @media (min-width:901px){ :global(html[lang=ko]) .about p{text-align:justify;text-wrap:wrap} }
+  .en{margin:10px 0 0;font:600 clamp(16px,1.9vw,22px)/1.35 Newsreader,Georgia,serif;color:var(--violet)}
   .pill{text-decoration:none}
   .pill:hover{border-color:var(--violet);color:var(--violet)}
   .areas{display:grid;gap:14px;grid-auto-rows:1fr}
   .area{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px 20px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
   .area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-  .area b{display:block;font-family:Newsreader,serif;font-size:19px;margin-bottom:4px}
-  .area span{font-size:14.5px;color:var(--muted)}
+  .area b{display:block;font-family:var(--head);font-size:19px;margin-bottom:4px}
+  .area span{font-size:max(14.5px*var(--t),var(--tmin));color:var(--muted)}
   .banners{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .banner{margin:0;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);box-shadow:0 24px 50px -34px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .25s,box-shadow .25s}
   .banner:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--c) 80%,transparent)}
   .banner img{width:100%;aspect-ratio:1600/558;object-fit:cover;display:block}
   .banner figcaption{display:flex;flex-direction:column;gap:2px;padding:14px 20px 16px;border-top:1px solid var(--line)}
-  .banner figcaption b{font:600 17px/1.3 Newsreader,serif;color:var(--ink)}
-  .banner figcaption span{font-size:13.5px;color:var(--muted)}
+  .banner figcaption b{font:600 17px/1.3 var(--head);color:var(--ink)}
+  .banner figcaption span{font-size:max(13.5px*var(--t),var(--tmin));color:var(--muted)}
   .recent{display:grid;grid-template-columns:1fr;gap:20px;margin-top:36px}
   .recent .card{flex-direction:row;align-items:stretch}
   .recent .card{background:#fff}
@@ -107,8 +113,8 @@ const areas = [
   .recent h3{font-size:20px;margin:12px 0 6px}
   .recent h3 a{text-decoration:none}
   .recent h3 a:hover{color:var(--violet)}
-  .recent .j{font-size:13px;font-weight:600;color:var(--violet);margin-bottom:10px}
-  .recent p{font-size:14px}
+  .recent .j{font-size:max(13px*var(--t),var(--tmin));font-weight:600;color:var(--violet);margin-bottom:10px}
+  .recent p{font-size:max(14px*var(--t),var(--tmin))}
   @media (max-width:900px){
     .recent .card{flex-direction:column}
     .recent .ph{flex:none;width:100%;height:280px}

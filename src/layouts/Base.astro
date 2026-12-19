@@ -1,10 +1,14 @@
 ---
 import "../styles/global.css";
-interface Props { title: string; description?: string; active?: string }
-const { title, description = "Advanced Photoelectron Spectroscopy Laboratory (APSL), Department of Physics, University of Seoul.", active = "" } = Astro.props;
+import { lang, SITE } from "../lib/i18n";
+interface Props { title: string; description?: string; active?: string; ld?: object }
+const { ko, t, L, path } = lang(Astro.url);
+const { title, description = "Advanced Photoelectron Spectroscopy Laboratory (APSL), Department of Physics, University of Seoul.", active = "", ld } = Astro.props;
+// Menu labels: English here, Korean in menuKo (by key).
+const menuKo = { home: "홈", prof: "박수형", research: "연구소개", publications: "논문", people: "구성원", opportunity: "모집", project: "과제", contact: "연락처" };
 const menu = [
   ["Home", "/", "home"],
-  ["Prof. Soohyung Park", "/prof-soohyung-park/", "prof"],
+  ["Soohyung Park", "/prof-soohyung-park/", "prof"],
   ["Research", "/research/", "research"],
   ["Publications", "/publications/", "publications"],
   ["People", "/people/", "people"],
@@ -12,49 +16,102 @@ const menu = [
   ["Project", "/project/", "project"],
   ["Contact", "/contact/", "contact"],
 ];
-const fullTitle = title === "Home" ? "Soohyung Lab · APSL, University of Seoul" : `${title} · Soohyung Lab`;
+const fullTitle = active === "home"
+  ? t("Soohyung Lab · APSL, University of Seoul", "서울시립대 물리학과 반도체 물리 연구실 APSL · 박수형 교수")
+  : t(`${title} · Soohyung Lab`, `${title} · 서울시립대 반도체 물리 연구실 APSL`);
+const here = SITE + L(path);
+
+// Structured data for search engines and AI assistants: the lab and its leader.
+const org = {
+  "@type": "ResearchOrganization",
+  "@id": SITE + "/#lab",
+  name: t("Advanced Photoelectron Spectroscopy Laboratory (APSL), University of Seoul", "서울시립대학교 반도체 물리 연구실 (APSL)"),
+  alternateName: ["APSL", "Soohyung Lab", "광전자분광 연구실", "반도체 물리 연구실", "박수형 교수 연구실", "Advanced Photoelectron Spectroscopy Laboratory for Semiconducting Materials and Electronic Structure"],
+  url: SITE + "/",
+  logo: SITE + "/apple-touch-icon.png",
+  email: "soohyung.park@uos.ac.kr",
+  telephone: "+82-2-6490-2647",
+  address: { "@type": "PostalAddress", streetAddress: t("163 Seoulsiripdae-ro, Dongdaemun-gu", "동대문구 서울시립대로 163"), addressLocality: t("Seoul", "서울특별시"), postalCode: "02504", addressCountry: "KR" },
+  parentOrganization: { "@type": "CollegeOrUniversity", name: t("University of Seoul", "서울시립대학교"), url: "https://www.uos.ac.kr" },
+  knowsAbout: t(
+    ["Semiconductor physics", "Photoelectron spectroscopy", "Inverse photoemission spectroscopy", "ARPES", "2D materials", "Perovskites", "Electronic structure", "Machine learning for materials"],
+    ["반도체 물리", "광전자분광", "역광전자분광", "ARPES", "2차원 반도체", "페로브스카이트", "전자구조", "AI 기반 소재 설계"]),
+  employee: { "@id": SITE + "/#park" },
+};
+const person = {
+  "@type": "Person",
+  "@id": SITE + "/#park",
+  name: t("Soohyung Park", "박수형"),
+  alternateName: t("박수형", "Soohyung Park"),
+  jobTitle: t("Assistant Professor of Physics", "물리학과 조교수"),
+  url: SITE + L("/prof-soohyung-park/"),
+  image: SITE + "/img/prof/park.jpg",
+  affiliation: { "@type": "CollegeOrUniversity", name: t("University of Seoul", "서울시립대학교"), url: "https://www.uos.ac.kr" },
+  sameAs: ["https://orcid.org/0000-0002-6589-7045", "https://scholar.google.com/citations?user=w3N4YdYAAAAJ", "https://www.researchgate.net/profile/Soohyung-Park"],
+};
+const graph = { "@context": "https://schema.org", "@graph": [org, person] };
+const json = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={t("en", "ko")}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={here}>
+  <link rel="alternate" hreflang="en" href={SITE + path}>
+  <link rel="alternate" hreflang="ko" href={SITE + "/ko" + path}>
+  <link rel="alternate" hreflang="x-default" href={SITE + path}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={t("Soohyung Lab · APSL", "서울시립대 반도체 물리 연구실 APSL")}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={here}>
+  <meta property="og:image" content={SITE + "/img/home/banner1.jpg"}>
+  <meta property="og:locale" content={t("en_US", "ko_KR")}>
+  <meta property="og:locale:alternate" content={t("ko_KR", "en_US")}>
+  <script is:inline type="application/ld+json" set:html={json(graph)} />
+  {ld && <script is:inline type="application/ld+json" set:html={json(ld)} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  {ko && <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">}
+  {ko && <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">}
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Soohyung Lab</a>
-      <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+      <a class="brand" href={L("/")}><img src="/favicon.svg" alt="" width="28" height="28">Soohyung Lab</a>
+      <button class="burger" aria-label={t("Menu", "메뉴")} onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
       <nav class="menu">
-        {menu.map(([label, href, key]) => <a href={href} class={key === active ? "on" : ""}>{label}</a>)}
+        {menu.map(([label, href, key]) => <a href={L(href)} class={key === active ? "on" : ""}>{t(label, menuKo[key])}</a>)}
       </nav>
+      <a class="lang" href={ko ? path : "/ko" + path} lang={t("ko", "en")} hreflang={t("ko", "en")} aria-label={t("한국어로 보기", "View in English")}>{t("한국어", "EN")}</a>
     </div>
   </header>
 
-  <slot />
+  <div class="page">
+    <slot />
+  </div>
 
   <footer>
     <div class="wrap">
       <div class="cols">
         <div class="f-brand">
-          <a class="f-lab" href="/"><img src="/favicon.svg" alt="" width="48" height="48"><span><b>Soohyung Lab</b><small>APSL</small></span></a>
-          <a class="f-uos" href="https://www.uos.ac.kr" target="_blank" rel="noopener"><img src="/img/uos/uos_signature_h.svg" alt="University of Seoul" width="170" height="28"></a>
+          <a class="f-lab" href={L("/")}><img src="/favicon.svg" alt="" width="48" height="48"><span><b>Soohyung Lab</b><small>APSL</small></span></a>
+          <a class="f-uos" href="https://www.uos.ac.kr" target="_blank" rel="noopener"><img src="/img/uos/uos_signature_h.svg" alt={t("University of Seoul", "서울시립대학교")} width="170" height="28"></a>
         </div>
         <div>
-          <span class="f-label">Address</span>
-          <p>Department of Physics, University of Seoul<br>163 Seoulsiripdae-ro, Dongdaemun-gu<br>Seoul 02504, Republic of Korea</p>
+          <span class="f-label">{ko ? <>주소</> : <>Address</>}</span>
+          <p>{ko ? <>서울시립대학교 물리학과<br>(02504) 서울특별시 동대문구<br>서울시립대로 163</> : <>Department of Physics, University of Seoul<br>163 Seoulsiripdae-ro, Dongdaemun-gu<br>Seoul 02504, Republic of Korea</>}</p>
         </div>
         <div>
-          <span class="f-label">Contact</span>
-          <p><a href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a><br>Tel. +82-2-6490-2647</p>
+          <span class="f-label">{ko ? <>연락처</> : <>Contact</>}</span>
+          <p><a href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a><br>{t("Tel. +82-2-6490-2647", "전화 02-6490-2647")}</p>
           <p class="f-links">
             <a href="https://orcid.org/0000-0002-6589-7045" target="_blank" rel="noopener">ORCID</a>
             <a href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
@@ -62,7 +119,7 @@ const fullTitle = title === "Home" ? "Soohyung Lab · APSL, University of Seoul"
         </div>
       </div>
       <div class="copy">
-        <span>© {new Date().getFullYear()} Soohyung Park. All rights reserved. The content of these pages (text, images and graphics) may not be copied, distributed or changed for commercial purposes.</span>
+        <span>© {new Date().getFullYear()} Soohyung Park. All rights reserved. {t("The content of these pages (text, images and graphics) may not be copied, distributed or changed for commercial purposes.", "이 홈페이지의 글, 사진, 그림을 상업적 목적으로 복제, 배포, 변경할 수 없습니다.")}</span>
       </div>
     </div>
   </footer>

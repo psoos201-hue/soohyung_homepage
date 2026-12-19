@@ -1,50 +1,53 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import { lang } from "../lib/i18n";
+
+const { ko, t, L } = lang(Astro.url);
 
 const members = [
-  { name: "Seunghwan Kim", role: "Integrated M.S.–Ph.D. student", topic: "Quasi-2D devices", img: "seunghwan_kim" },
-  { name: "Pak Sooyeon", role: "Integrated M.S.–Ph.D. student", topic: "2D perovskite single crystals", img: "sooyeon_pak" },
-  { name: "Seung-han Hong", role: "Integrated M.S.–Ph.D. student", topic: "AI-based spectrum analysis", img: "seunghan_hong" },
+  { name: t("Seunghwan Kim", "김승환"), role: t("Integrated M.S.–Ph.D. student", "석박사통합과정"), topic: t("Quasi-2D devices", "준2차원 소자"), img: "seunghwan_kim" },
+  { name: t("Pak Sooyeon", "박수연"), role: t("Integrated M.S.–Ph.D. student", "석박사통합과정"), topic: t("2D perovskite single crystals", "2D 페로브스카이트 단결정"), img: "sooyeon_pak" },
+  { name: t("Seung-han Hong", "홍승한"), role: t("Integrated M.S.–Ph.D. student", "석박사통합과정"), topic: t("AI-based spectrum analysis", "AI 기반 스펙트럼 분석"), img: "seunghan_hong" },
 ];
 const alumni = [
-  { name: "AhYoung Kim", now: "Samsung Electronics", img: "ahyoung_kim", left: 2021 },
-  { name: "Geon Sim", now: "Samsung Electronics", img: "geon_sim", left: 2021 },
-  { name: "Habin Kang", now: "Samsung Electronics", img: "habin_kang", left: 2022 },
-  { name: "Dongguen Shin", now: "Chonnam National University", img: "dongguen_shin", left: 2023 },
-  { name: "Namhee Kwon", now: "Hanwha", img: "namhee_kwon", left: 2023 },
-  { name: "Wonsik Kim", now: "Sookmyung Women's University", img: "wonsik_kim", left: 2024 },
-  { name: "Mina Lim", now: "Samsung Electronics", img: "mina_lim", left: 2024 },
-  { name: "Kitae Kim", now: "TBA", img: "kitae_kim", left: 2025 },
-  { name: "Ha Aelim", now: "SK hynix", img: "aelim_ha", left: 2026 },
-  { name: "Yoon Eunki", now: "SK hynix", img: "eunki_yoon", left: 2026 },
+  { name: t("AhYoung Kim", "김아영"), now: t("Samsung Electronics", "삼성전자"), img: "ahyoung_kim", left: 2021 },
+  { name: t("Geon Sim", "심건"), now: t("Samsung Electronics", "삼성전자"), img: "geon_sim", left: 2021 },
+  { name: t("Habin Kang", "강하빈"), now: t("Samsung Electronics", "삼성전자"), img: "habin_kang", left: 2022 },
+  { name: t("Dongguen Shin", "신동근"), now: t("Chonnam National University", "전남대학교"), img: "dongguen_shin", left: 2023 },
+  { name: t("Namhee Kwon", "권남희"), now: t("Hanwha", "한화"), img: "namhee_kwon", left: 2023 },
+  { name: t("Wonsik Kim", "김원식"), now: t("Sookmyung Women's University", "숙명여자대학교"), img: "wonsik_kim", left: 2024 },
+  { name: t("Mina Lim", "임민아"), now: t("Samsung Electronics", "삼성전자"), img: "mina_lim", left: 2024 },
+  { name: t("Kitae Kim", "김기태"), now: t("TBA", "미정"), img: "kitae_kim", left: 2025 },
+  { name: t("Ha Aelim", "하애림"), now: t("SK hynix", "SK하이닉스"), img: "aelim_ha", left: 2026 },
+  { name: t("Yoon Eunki", "윤은기"), now: t("SK hynix", "SK하이닉스"), img: "eunki_yoon", left: 2026 },
 ];  // order of leaving the lab; left = year left (2026-12-18)
 ---
-<Base title="People" active="people">
-  <Hero eyebrow="People" small>
-    <h1>The <em>team</em></h1>
+<Base title={t("People", "구성원")} active="people" description={t("Members and alumni of APSL, the group of Prof. Soohyung Park at the Department of Physics, University of Seoul.", "서울시립대학교 물리학과 반도체 물리 연구실(APSL)의 박수형 교수, 대학원생, 동문을 소개합니다.")}>
+  <Hero eyebrow={t("People", "구성원")} small>
+    <h1>{ko ? <>연구<em>팀</em></> : <>The <em>team</em></>}</h1>
   </Hero>
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">Leader</div>
+      <div class="eyebrow">{ko ? <>지도교수</> : <>Leader</>}</div>
       <div class="leader">
-        <a href="/prof-soohyung-park/"><img src="/img/people/soohyung_park.jpg" alt="Soohyung Park" loading="lazy"></a>
+        <a href={L("/prof-soohyung-park/")}><img src="/img/people/soohyung_park.jpg" alt={t("Soohyung Park", "박수형 교수")} loading="lazy"></a>
         <div>
-          <h2>Prof. Dr. Soohyung Park</h2>
-          <p class="role">Principal investigator · Assistant Professor of Physics</p>
+          <h2>{ko ? <>박수형 교수</> : <>Prof. Dr. Soohyung Park</>}</h2>
+          <p class="role">{ko ? <>연구책임자 · 서울시립대학교 물리학과 조교수</> : <>Principal investigator · Assistant Professor of Physics</>}</p>
           <p><a class="mail" href="mailto:soohyung.park@uos.ac.kr">soohyung.park@uos.ac.kr</a></p>
-          <a class="more" href="/prof-soohyung-park/">Biography →</a>
+          <a class="more" href={L("/prof-soohyung-park/")}>{ko ? <>교수 소개 →</> : <>Biography →</>}</a>
         </div>
         <ul class="ext">
-          <li><a href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ&amp;hl=ko" target="_blank" rel="noopener"><b>Google Scholar</b><span>Publications and citations</span><i>↗</i></a></li>
+          <li><a href="http://scholar.google.com/citations?user=w3N4YdYAAAAJ&amp;hl=ko" target="_blank" rel="noopener"><b>Google Scholar</b><span>{ko ? <>논문과 인용</> : <>Publications and citations</>}</span><i>↗</i></a></li>
           <li><a href="https://orcid.org/0000-0002-6589-7045" target="_blank" rel="noopener"><b>ORCID</b><span>0000-0002-6589-7045</span><i>↗</i></a></li>
-          <li><a href="https://www.researchgate.net/profile/Soohyung-Park" target="_blank" rel="noopener"><b>ResearchGate</b><span>Research profile</span><i>↗</i></a></li>
+          <li><a href="https://www.researchgate.net/profile/Soohyung-Park" target="_blank" rel="noopener"><b>ResearchGate</b><span>{ko ? <>연구 프로필</> : <>Research profile</>}</span><i>↗</i></a></li>
           <li><a href="/cv/CV_Soohyung_Park.pdf" target="_blank" rel="noopener"><b>CV</b><span>PDF</span><i>↗</i></a></li>
         </ul>
       </div>
 
-      <div class="eyebrow" style="margin-top:72px">Researchers &amp; students</div>
+      <div class="eyebrow" style="margin-top:72px">{ko ? <>연구원·학생</> : <>Researchers &amp; students</>}</div>
       <div class="grid4 people">
         {members.map((m) => (
           <article class="person">
@@ -56,8 +59,8 @@ const alumni = [
             </div>
           </article>
         ))}
-        <a class="person join" href="/opportunity/">
-          <div><b>+</b><h3>Join us</h3><p>Undergraduate interns, graduate students and postdocs are welcome.</p></div>
+        <a class="person join" href={L("/opportunity/")}>
+          <div><b>+</b><h3>{ko ? <>함께하기</> : <>Join us</>}</h3><p>{ko ? <>학부연구생, 대학원생, 박사후연구원을 환영합니다.</> : <>Undergraduate interns, graduate students and postdocs are welcome.</>}</p></div>
         </a>
       </div>
     </div>
@@ -65,7 +68,7 @@ const alumni = [
 
   <section class="alt">
     <div class="wrap">
-      <div class="eyebrow">Alumni</div>
+      <div class="eyebrow">{ko ? <>동문</> : <>Alumni</>}</div>
       <div class="alumni">
         {alumni.map((a) => (
           <div class="al">
@@ -79,8 +82,8 @@ const alumni = [
 
   <section>
     <div class="wrap">
-      <div class="eyebrow">At KIST</div>
-      <figure class="figure group"><img src="/img/people/kist_group.jpg" alt="Group photo at KIST" loading="lazy"></figure>
+      <div class="eyebrow">{ko ? <>KIST 시절</> : <>At KIST</>}</div>
+      <figure class="figure group"><img src="/img/people/kist_group.jpg" alt={t("Group photo at KIST", "KIST 시절 단체 사진")} loading="lazy"></figure>
     </div>
   </section>
 </Base>
@@ -89,43 +92,48 @@ const alumni = [
   .leader{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 36px 22px 22px;transition:box-shadow .25s}
   .ext{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid var(--line)}
   .ext li + li{border-top:1px solid var(--line)}
-  .ext a{display:flex;align-items:center;gap:12px;padding:12px 4px;text-decoration:none;font-size:14.5px;color:var(--ink)}
+  .ext a{display:flex;align-items:center;gap:12px;padding:12px 4px;text-decoration:none;font-size:max(14.5px*var(--t),var(--tmin));color:var(--ink)}
   .ext b{width:120px;flex:none;font-weight:600}
-  .ext span{flex:1;font-size:13px;color:var(--muted)}
+  .ext span{flex:1;font-size:max(13px*var(--t),var(--tmin));color:var(--muted)}
   .ext i{font-style:normal;color:var(--violet)}
   .ext a:hover b{color:var(--violet)}
   .leader .mail{color:inherit;text-decoration:none}
   .leader:hover{box-shadow:0 24px 50px -28px rgba(15,27,45,.4)}
   .leader img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
   .leader h2{font-size:30px}
-  .role{color:var(--violet);font-weight:600;font-size:14px;margin:6px 0 10px}
-  .more{font-size:14px;color:var(--violet);text-decoration:none}
+  .role{color:var(--violet);font-weight:600;font-size:max(14px*var(--t),var(--tmin));margin:6px 0 10px}
+  .more{font-size:max(14px*var(--t),var(--tmin));color:var(--violet);text-decoration:none}
   .people{margin-top:8px}
   .person{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
   .person img{aspect-ratio:3/4;object-fit:cover;width:100%;object-position:center 20%}
   .person .info{padding:18px 18px 20px}
   .person h3{font-size:19px}
   .person .role{margin:4px 0 8px}
-  .topic{font-size:14px;margin-bottom:10px}
-  .person a{font-size:13px;color:var(--muted);text-decoration:none;word-break:break-all}
+  .topic{font-size:max(14px*var(--t),var(--tmin));margin-bottom:10px}
+  .person a{font-size:max(13px*var(--t),var(--tmin));color:var(--muted);text-decoration:none;word-break:break-all}
   .person a:hover{color:var(--violet)}
   .join{text-decoration:none;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#faf6ec,#eef3fa);border-style:dashed}
-  .join b{font:600 40px/1 Newsreader,serif;color:var(--violet)}
+  .join b{font:600 40px/1 var(--head);color:var(--violet)}
   .join h3{margin:8px 0 6px}
-  .join p{font-size:14px;margin:0}
+  .join p{font-size:max(14px*var(--t),var(--tmin));margin:0}
   .alumni{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
   .al{display:flex;flex-direction:column;gap:10px}
   .al img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:14px;filter:grayscale(.15)}
-  .al b{display:block;font-size:15px}
-  .al .yr{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
-  .al span{display:block;font-size:13px;color:var(--muted)}
+  .al b{display:block;font-size:max(15px*var(--t),var(--tmin))}
+  .al .yr{font-style:normal;font-weight:400;font-size:max(13px*var(--t),var(--tmin));color:var(--muted)}
+  .al span{display:block;font-size:max(13px*var(--t),var(--tmin));color:var(--muted)}
   .group{padding:10px}
   .group img{border-radius:10px}
   @media (max-width:900px){
-    .leader{grid-template-columns:120px 1fr;gap:20px}
+    .leader{grid-template-columns:100px minmax(0,1fr);gap:16px;padding:20px}
     .ext{grid-column:1 / -1;padding-left:0;border-left:0}
     .leader p{overflow-wrap:anywhere}
     .leader h2{font-size:22px}
+    .leader .mail{font-size:clamp(12px,3.4vw,16px);white-space:nowrap}
+    .ext a{gap:8px}
+    .ext b{width:108px;white-space:nowrap}
+    .ext span{white-space:nowrap}
     .alumni{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  @media (max-width:380px){.ext span{white-space:normal}.leader .mail{font-size:11.5px}}
 </style>
